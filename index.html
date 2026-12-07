@@ -1001,6 +1001,26 @@
     .ping-fx i { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--gold-l); opacity: 0; animation: pingfx .7s var(--ease-out) forwards; }
     .ping-fx i + i { animation-delay: .12s; }
     @keyframes pingfx { from { transform: scale(.15); opacity: .9; } to { transform: scale(1.7); opacity: 0; } }
+
+    /* ---------- hero extras ---------- */
+    .hero-net { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 2s var(--ease) .6s; }
+    .ready .hero-net { opacity: .9; }
+    .hero .halo { animation: halo 7s ease-in-out infinite alternate; }
+    @keyframes halo { from { opacity: .7; scale: .95; } to { opacity: 1; scale: 1.05; } }
+    .p1 { animation: plc 6s ease-in-out infinite alternate; }
+    .p2 { animation: plc 7s ease-in-out -3.5s infinite alternate; }
+    @keyframes plc { from { translate: 0 -7px; } to { translate: 0 7px; } }
+    .h-name .li, .h-name em { background: linear-gradient(100deg, var(--star) 42%, #FFF6DF 50%, var(--star) 58%) 0 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 8s ease-in-out 2.6s infinite; }
+    .h-name em { background-image: linear-gradient(100deg, var(--gold-l) 42%, #FFF6DF 50%, var(--gold-l) 58%); }
+    @keyframes shine { 0% { background-position: 100% 0; } 28%, 100% { background-position: 0 0; } }
+    .btn.pri { position: relative; overflow: hidden; isolation: isolate; }
+    .btn.pri::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.7) 50%, transparent 65%); translate: -110% 0; }
+    .btn.pri:hover::after { translate: 110% 0; transition: translate .8s var(--ease-out); }
+    .ready .hero-soc a { animation: popin .6s var(--ease-out) both; animation-delay: calc(1.15s + var(--i, 0) * .07s); }
+    @keyframes popin { from { opacity: 0; scale: .4; } to { opacity: 1; scale: 1; } }
+    .frame::before, .frame::after { width: 0; height: 0; transition: width 1s var(--ease-out) 1.2s, height 1s var(--ease-out) 1.2s; }
+    .ready .frame::before, .ready .frame::after { width: 16px; height: 16px; }
+    @media (prefers-reduced-motion: reduce) { .hero-net { display: none; } .ready .hero-soc a { opacity: 1; scale: 1; } }
   </style>
 </head>
 <body>
@@ -1290,6 +1310,7 @@
       <div class="hero-layer l-bg" data-depth=".2" data-sy=".35" aria-hidden="true">
         <div class="sky" data-art="hero-bg"></div>
         <div class="stars"></div>
+        <canvas class="hero-net"></canvas>
         <svg class="vitru" viewBox="0 0 400 400"><g class="spin"><use href="#art-vitru"/></g></svg>
       </div>
       <!-- layer 2: the figure (your photo in a niche; image slot "hero-figure" swaps in a cut-out) -->
@@ -1881,7 +1902,15 @@
     function typeLoop() {
       if (typed) return; typed = true;
       if (reduce) { out.textContent = role; return; }
-      let c = 0; (function tick() { out.textContent = role.slice(0, ++c); if (c < role.length) setTimeout(tick, 60); })();
+      const roles = [role, "Product Listing Manager", "Builder of VinaX"];
+      let r = 0, c = 0, del = false;
+      (function tick() {
+        const w = roles[r];
+        c += del ? -1 : 1; out.textContent = w.slice(0, c);
+        if (!del && c === w.length) { del = true; return setTimeout(tick, 2600); }
+        if (del && c === 0) { del = false; r = (r + 1) % roles.length; return setTimeout(tick, 380); }
+        setTimeout(tick, del ? 28 : 60);
+      })();
     }
     requestAnimationFrame(() => {
       document.body.classList.add("ready");
@@ -2628,6 +2657,71 @@
         vel = Math.max(-3, Math.min(3, vel + d / 40));
         if (!live) { live = true; requestAnimationFrame(loop); }
       }, { passive: true });
+    }
+
+    document.querySelectorAll(".hero-soc a").forEach((a, i) => a.style.setProperty("--i", i));
+
+    const cv = document.querySelector(".hero-net"), hero = document.querySelector("#home");
+    if (cv && hero) {
+      const ctx = cv.getContext("2d");
+      let W = 0, H = 0, dpr = 1, nodes = [], packets = [], vis = true, raf = 0, last = 0, spawn = 0;
+      const pt = { x: -1e4, y: -1e4 };
+      const LINK = 170;
+      function size() {
+        const r = cv.getBoundingClientRect();
+        dpr = Math.min(devicePixelRatio || 1, 1.5); W = r.width; H = r.height;
+        cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+        const n = Math.round(Math.min(46, Math.max(16, W * H / 32000)));
+        nodes = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * 12, vy: (Math.random() - .5) * 12, r: 1 + Math.random() * 1.6 }));
+        packets = [];
+      }
+      function frame(now) {
+        raf = 0;
+        const dt = Math.min(.05, (now - (last || now)) / 1000); last = now;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+        for (let i = 0; i < nodes.length; i++) {
+          const a = nodes[i];
+          a.x += a.vx * dt; a.y += a.vy * dt;
+          if (a.x < 0 || a.x > W) a.vx *= -1;
+          if (a.y < 0 || a.y > H) a.vy *= -1;
+        }
+        ctx.lineWidth = 1;
+        for (let i = 0; i < nodes.length; i++) {
+          const a = nodes[i];
+          for (let j = i + 1; j < nodes.length; j++) {
+            const b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+            if (d < LINK) { ctx.strokeStyle = `rgba(227,200,142,${(1 - d / LINK) * .22})`; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+          }
+          const dp = Math.hypot(a.x - pt.x, a.y - pt.y);
+          if (dp < LINK * 1.3) { ctx.strokeStyle = `rgba(142,162,255,${(1 - dp / (LINK * 1.3)) * .45})`; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(pt.x, pt.y); ctx.stroke(); }
+        }
+        ctx.fillStyle = "rgba(236,232,220,.55)";
+        for (let i = 0; i < nodes.length; i++) { const a = nodes[i]; ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 6.2832); ctx.fill(); }
+        spawn -= dt;
+        if (spawn <= 0 && packets.length < 14) {
+          spawn = .18;
+          const a = nodes[(Math.random() * nodes.length) | 0];
+          let best = null, bd = LINK;
+          for (let j = 0; j < nodes.length; j++) { const b = nodes[j]; if (b === a) continue; const d = Math.hypot(a.x - b.x, a.y - b.y); if (d < bd && Math.random() < .6) { bd = d; best = b; } }
+          if (best) packets.push({ a, b: best, t: 0, sp: 90 / Math.max(40, bd) });
+        }
+        ctx.fillStyle = "#E3C88E"; ctx.shadowColor = "rgba(227,200,142,.9)"; ctx.shadowBlur = 8;
+        for (let i = packets.length - 1; i >= 0; i--) {
+          const k = packets[i]; k.t += k.sp * dt;
+          if (k.t >= 1) { packets.splice(i, 1); continue; }
+          ctx.beginPath(); ctx.arc(k.a.x + (k.b.x - k.a.x) * k.t, k.a.y + (k.b.y - k.a.y) * k.t, 1.8, 0, 6.2832); ctx.fill();
+        }
+        ctx.shadowBlur = 0;
+        if (vis && !document.hidden) raf = requestAnimationFrame(frame);
+      }
+      const go = () => { if (!raf && vis && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); } };
+      new IntersectionObserver(es => { vis = es[0].isIntersecting; go(); }).observe(hero);
+      document.addEventListener("visibilitychange", go);
+      new ResizeObserver(() => { size(); go(); }).observe(cv);
+      if (fine) {
+        hero.addEventListener("pointermove", e => { const r = cv.getBoundingClientRect(); pt.x = e.clientX - r.left; pt.y = e.clientY - r.top; }, { passive: true });
+        hero.addEventListener("pointerleave", () => { pt.x = pt.y = -1e4; });
+      }
     }
 
     addEventListener("pointerdown", e => {

@@ -1,5 +1,2 @@
-# sirimillavinay.online
 User-agent: *
 Allow: /
-
-Sitemap: https://sirimillavinay.online/sitemap.xml

@@ -1100,6 +1100,22 @@
     .f-sign path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s var(--ease-out) 1.9s; }
     .f-sign.in span { clip-path: inset(-10% -5% -25% 0); }
     .f-sign.in path { stroke-dashoffset: 0; }
+    @media (max-width: 900px) {
+      .ch-pin { height: 78vh; height: 78svh; min-height: 520px; }
+      .ch-hint { top: 192px; }
+      .chapter { --fs-chapter: clamp(3rem, 15vw, 5rem); }
+      .ch-title { font-size: var(--fs-chapter); }
+    }
+    @media (max-width: 600px) {
+      .cmd { font-size: .76rem; }
+      .cmd code { white-space: normal; overflow-wrap: anywhere; }
+      #top { width: 40px; height: 40px; }
+    }
+    @media (hover: none) {
+      a, button { -webkit-tap-highlight-color: transparent; }
+      :is(.btn, .pill, .hbtn, .copy, .soc, .hero-soc a, .f-soc a, #top):active { scale: .95; }
+      .paper :is(.ann, .row):active { scale: .99; }
+    }
     @media (prefers-reduced-motion: reduce) { .figure .niche img { clip-path: none !important; } .figure .niche::before, .trail, .ch-wipe { display: none; } }
   </style>
 </head>
@@ -2576,7 +2592,7 @@
       const dt = ch.lt ? Math.min(.05, (time - ch.lt) / 1000) : .016; ch.lt = time;
       const t = reduce ? 0 : time;
       if (!reduce) {
-        ch.title.style.transform = `translate3d(${((.5 - p) * ch.w * .2).toFixed(1)}px,0,0)`;
+        ch.title.style.transform = `translate3d(${((.5 - p) * ch.w * (ch.w < 700 ? .05 : .2)).toFixed(1)}px,0,0)`;
         ch.mx += (mouse.x - ch.mx) * .06; ch.my += (mouse.y - ch.my) * .06;
         ch.spin *= .94; ch.yaw += ch.spin * .5 + (ch.mx * 1.2 - (ch.mxy || 0)); ch.mxy = ch.mx * 1.2;
       }
@@ -2825,7 +2841,7 @@
     function onScroll() {
       sq = false;
       const y = scrollY, vh = innerHeight;
-      if (lf && y < vh * 1.5) {
+      if (lf && innerWidth >= 900 && y < vh * 1.5) {
         const p = clamp01(y / (vh * .9));
         lf.style.scale = (1 - .14 * p).toFixed(4); lf.style.opacity = (1 - .7 * p).toFixed(3);
         lb.style.scale = (1 - .06 * p).toFixed(4); lo.style.opacity = (1 - p).toFixed(3);

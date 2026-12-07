@@ -990,6 +990,17 @@
       opacity: 0; animation: intro-in .4s .35s forwards; transition: color .2s, border-color .2s; }
     #intro .skip-intro:hover, #intro .skip-intro:focus-visible { color: #fff; border-color: rgba(227,200,142,.6); outline: none; }
     @keyframes intro-in { to { opacity: 1; } }
+
+    /* ---------- extra motion: label rule draw-in, cursor spotlight, click ping ---------- */
+    [data-reveal] .eyebrow::before, .eyebrow[data-reveal]::before { transform: scaleX(0); transform-origin: 0 50%; transition: transform .9s var(--ease-out) .15s; }
+    .in .eyebrow::before, .eyebrow.in::before { transform: none; }
+    @property --so { syntax: "<number>"; inherits: false; initial-value: 0; }
+    .paper :is(.stats, .facts, .ann, .row, .mail-row, .soc)[data-spot] {
+      background-image: radial-gradient(380px circle at var(--sx, 50%) var(--sy, 50%), rgba(227,200,142,calc(var(--so) * .22)), transparent 65%), var(--glass); }
+    .ping-fx { position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 90; pointer-events: none; }
+    .ping-fx i { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--gold-l); opacity: 0; animation: pingfx .7s var(--ease-out) forwards; }
+    .ping-fx i + i { animation-delay: .12s; }
+    @keyframes pingfx { from { transform: scale(.15); opacity: .9; } to { transform: scale(1.7); opacity: 0; } }
   </style>
 </head>
 <body>
@@ -2540,6 +2551,95 @@
     if (document.fonts) document.fonts.ready.then(() => { measureSlots(); kick(); });
     addEventListener("load", () => { measureSlots(); kick(); });
     kick();
+  })();
+  </script>
+  <script>
+  (() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+    const GLYPHS = "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789<>/#*+=";
+    const running = new WeakMap();
+    function lastText(el) {
+      for (let i = el.childNodes.length - 1; i >= 0; i--) {
+        const n = el.childNodes[i];
+        if (n.nodeType === 3 && n.textContent.trim()) return n;
+      }
+      return null;
+    }
+    function scramble(el, dur = 650) {
+      const node = lastText(el);
+      if (!node || running.get(el)) return;
+      const final = node.textContent, len = final.length, t0 = performance.now();
+      running.set(el, true);
+      (function step(now) {
+        const p = Math.min(1, (now - t0) / dur), done = Math.floor(p * len);
+        let s = "";
+        for (let i = 0; i < len; i++) {
+          const ch = final[i];
+          s += i < done || ch === " " || ch === "·" ? ch : GLYPHS[(Math.random() * GLYPHS.length) | 0];
+        }
+        node.textContent = s;
+        if (p < 1) requestAnimationFrame(step);
+        else { node.textContent = final; running.delete(el); }
+      })(t0);
+    }
+    const sio = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      sio.unobserve(e.target);
+      setTimeout(() => scramble(e.target, 700), 150);
+    }), { threshold: .6 });
+    $$(".eyebrow").forEach(el => { const n = lastText(el); if (n && n.textContent.trim().length <= 40) sio.observe(el); });
+    if (fine) $$(".idx-a .lb, .sec-menu a").forEach(el => el.addEventListener("pointerenter", () => scramble(el, 420)));
+
+    if (fine && CSS.registerProperty) {
+      $$(".paper :is(.stats, .facts, .ann, .row, .mail-row, .soc)").forEach(el => {
+        el.dataset.spot = "";
+        let anim = null;
+        const fade = to => {
+          const from = getComputedStyle(el).getPropertyValue("--so") || 0;
+          if (anim) anim.cancel();
+          anim = el.animate([{ "--so": from }, { "--so": to }], { duration: to ? 300 : 500, easing: "ease-out", fill: "forwards" });
+        };
+        el.addEventListener("pointerenter", () => fade(1));
+        el.addEventListener("pointerleave", () => fade(0));
+        el.addEventListener("pointermove", e => {
+          const r = el.getBoundingClientRect();
+          el.style.setProperty("--sx", (e.clientX - r.left).toFixed(0) + "px");
+          el.style.setProperty("--sy", (e.clientY - r.top).toFixed(0) + "px");
+        }, { passive: true });
+      });
+    }
+
+    const marquee = document.querySelector(".marquee"), track = marquee && marquee.querySelector(".track");
+    const anim = track && track.getAnimations && track.getAnimations()[0];
+    if (anim) {
+      let lastY = scrollY, vel = 0, rate = 1, live = false;
+      const loop = () => {
+        vel *= .9;
+        rate += (1 + vel * 1.2 - rate) * .12;
+        anim.playbackRate = rate;
+        if (Math.abs(vel) > .01 || Math.abs(rate - 1) > .01) requestAnimationFrame(loop);
+        else { anim.playbackRate = 1; live = false; }
+      };
+      addEventListener("scroll", () => {
+        const d = scrollY - lastY; lastY = scrollY;
+        vel = Math.max(-3, Math.min(3, vel + d / 40));
+        if (!live) { live = true; requestAnimationFrame(loop); }
+      }, { passive: true });
+    }
+
+    addEventListener("pointerdown", e => {
+      if (e.button !== 0 || e.target.closest?.("input, textarea, dialog")) return;
+      const p = document.createElement("span");
+      p.className = "ping-fx"; p.setAttribute("aria-hidden", "true");
+      p.style.translate = `${e.clientX}px ${e.clientY}px`;
+      p.innerHTML = "<i></i><i></i>";
+      document.body.append(p);
+      p.lastChild.addEventListener("animationend", () => p.remove(), { once: true });
+      setTimeout(() => p.remove(), 1200);
+    }, { passive: true });
   })();
   </script>
 

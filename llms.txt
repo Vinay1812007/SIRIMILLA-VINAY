@@ -4,7 +4,7 @@
 
 ## Projects
 
-- [VinaX Code](https://www.npmjs.com/package/vinax-code): an AI coding assistant for the terminal (npm, macOS / Windows / Linux). Docs: https://vinax-proxy.onrender.com/
+- [VinaX Code](https://www.npmjs.com/package/vinax-code): an AI coding assistant for the terminal (npm, macOS / Windows / Linux)
 - [VinaX Music](https://www.vinaxmusic.online/): free, ad-free music streaming built for India, with the VinaX AI assistant at https://www.vinaxmusic.online/vinaxai
 
 ## Education

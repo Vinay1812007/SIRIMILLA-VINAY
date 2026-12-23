@@ -2,18 +2,75 @@
 
 > Sirimilla Vinay (also written Vinay Sirimilla) is a Network Administrator in Hyderabad, Telangana, India, with three current roles: Network Administrator at SportsMart.com (since July 2025), Network Administrator at Jobways.com (since September 2024) and Product Listing Manager at SportsMart.com (since July 2025). Vinay also builds VinaX, a personal line of free software, and is not looking for new roles.
 
+Official website: https://vinay1812007.github.io/SIRIMILLA-VINAY/
+
+## Key facts
+
+- Name: Sirimilla Vinay (family name Sirimilla, given name Vinay; also written Vinay Sirimilla)
+- Occupation: Network Administrator and Product Listing Manager
+- Employers: SportsMart.com and Jobways.com
+- Location: Hyderabad, Telangana, India
+- Languages: Telugu, Hindi, English
+- Known for: VinaX (VinaX Code, VinaX Music, VinaX AI)
+- YouTube channel: ALL IN ONE WITH VINAY
+- Availability: not looking for new roles
+- Email: sirimillavinay56@gmail.com
+
+## Experience
+
+### Network Administrator, SportsMart.com (July 2025 – present)
+
+Full-time, on-site, Hyderabad.
+
+- Administers the office LAN and Wi-Fi, keeping staff and business systems online throughout the working day.
+- Configures and maintains routers, switches and access points; manages IP addressing, DHCP and DNS.
+- Provides stable connectivity for e-commerce operations, including order processing, catalog updates and everyday business tools.
+- Diagnoses and resolves network, hardware and operating-system issues to minimise downtime.
+- Applies core security practices: firewall rules, access control, strong password policies and timely updates.
+
+### Network Administrator, Jobways.com (September 2024 – present)
+
+Full-time, on-site, Hyderabad. https://www.jobways.com/
+
+- Installs, configures and maintains the office's wired and wireless network.
+- Onboards new staff and devices with network access, IP assignment, printers and shared resources.
+- Monitors network health and resolves outages, slow links and dropped connections.
+- Coordinates with ISPs and hardware vendors on connectivity, upgrades and repairs.
+- Maintains network documentation, the device inventory and configuration backups.
+
+### Product Listing Manager, SportsMart.com (July 2025 – present)
+
+E-commerce, Hyderabad.
+
+- Creates and publishes product listings with accurate titles, descriptions, specifications and pricing.
+- Keeps the catalog well organised and consistent across every category.
+- Prepares product data and images so each listing is clear, complete and ready to sell.
+
 ## Projects
 
-- [VinaX Code](https://www.npmjs.com/package/vinax-code): an AI coding assistant for the terminal (npm, macOS / Windows / Linux)
-- [VinaX Music](https://www.vinaxmusic.online/): free, ad-free music streaming built for India, with the VinaX AI assistant at https://www.vinaxmusic.online/vinaxai
+VinaX is Vinay's independent software line, built outside work hours. All products are live and free to use.
+
+- [VinaX Code](https://www.npmjs.com/package/vinax-code): an AI coding assistant that runs in the terminal. Reads a codebase, edits files and runs commands to complete multi-step tasks; works with free and paid models from Groq, NVIDIA NIM, OpenRouter, Gemini, Anthropic and OpenAI; installs with `npm i -g vinax-code` on macOS, Windows and Linux.
+- [VinaX Music](https://www.vinaxmusic.online/): free, ad-free music streaming built for India. Music in 12 languages, synced lyrics, radio, weekly mixes, Listen Together rooms and personalised recommendations; available on the web and Android.
+- [VinaX AI](https://www.vinaxmusic.online/vinaxai): the chat assistant built into VinaX Music.
+
+## Skills
+
+- Networking: LAN / WAN, TCP/IP, DHCP / DNS, Wi-Fi, routers and switches, Cisco, network cabling
+- Systems and support: Windows, operating systems, hardware troubleshooting, printers and peripherals, end-user support
+- Security and operations: firewall rules, access control, backups, network monitoring, documentation
+- Office and business apps: Microsoft 365, Microsoft Office, Bitrix24, data entry, product listing
+- Cloud and hosting: Cloudflare, Oracle Cloud, Vercel, Render, GoDaddy, cPanel, web hosting
+- AI and automation: Claude Code and Cowork, ChatGPT Codex, AI agent skills, LLM API routing, command line, Node.js
 
 ## Education
 
-- National Trade Certificate (NTC), Computer Operator & Programming Assistant (COPA), Govt. ITI Mahabubabad, 2023–2024
-- Secondary School Certificate (SSC), TSTWR School (Boys), Maripeda, 2023
+- National Trade Certificate (NTC), Computer Operator & Programming Assistant (COPA), Govt. ITI, Mahabubabad, August 2023 – July 2024. NSQF Level 3. Passed the All India Trade Test (AITT) in July 2024.
+- Secondary School Certificate (SSC), Class X, TSTWR School (Boys), Maripeda, April 2023. Board of Secondary Education, Telangana. English medium, CGPA 7.5, Grade A+ in Work & Computer Education.
 
 ## Profiles
 
+- Website: https://vinay1812007.github.io/SIRIMILLA-VINAY/
 - LinkedIn: https://www.linkedin.com/in/sirimillavinay
 - GitHub: https://github.com/Vinay1812007
 - YouTube (ALL IN ONE WITH VINAY): https://www.youtube.com/@ALLINONEWITHVINAY
@@ -21,6 +78,14 @@
 - Facebook: https://www.facebook.com/vinay.sirimilla.10
 - X: https://x.com/VINaYKINg1870
 - npm: https://www.npmjs.com/~sirimillavinay
+
+## Common questions
+
+- Who is Sirimilla Vinay? A Network Administrator based in Hyderabad, India, who works at SportsMart.com and Jobways.com and builds the VinaX software line.
+- Where does Sirimilla Vinay work? At SportsMart.com (Network Administrator and Product Listing Manager, since July 2025) and Jobways.com (Network Administrator, since September 2024).
+- What is VinaX? Vinay's own line of free software: VinaX Code (a terminal AI coding assistant on npm), VinaX Music (music streaming for India) and VinaX AI (the assistant inside VinaX Music).
+- Is Sirimilla Vinay open to job offers? No. Vinay is not looking for new roles, but welcomes questions about networking and VinaX by email.
+- How do I contact Sirimilla Vinay? Email sirimillavinay56@gmail.com.
 
 ## Contact
 

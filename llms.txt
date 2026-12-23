@@ -50,7 +50,7 @@ E-commerce, Hyderabad.
 
 VinaX is Vinay's independent software line, built outside work hours. All products are live and free to use.
 
-- [VinaX Code](https://www.npmjs.com/package/vinax-code): an AI coding assistant that runs in the terminal. Reads a codebase, edits files and runs commands to complete multi-step tasks; works with free and paid models from Groq, NVIDIA NIM, OpenRouter, Gemini, Anthropic and OpenAI; installs with `npm i -g vinax-code` on macOS, Windows and Linux.
+- [VinaX Code](https://www.npmjs.com/package/vinax-code): an AI coding assistant that runs in the terminal. Reads a codebase, edits files and runs commands to complete multi-step tasks; works with free and paid models from Groq, NVIDIA NIM, OpenRouter, Gemini, Anthropic and OpenAI; installs with `npm i -g vinax-code` on macOS, Windows and Linux. Documentation: https://vinax-proxy.vercel.app/
 - [VinaX Music](https://www.vinaxmusic.online/): free, ad-free music streaming built for India. Music in 12 languages, synced lyrics, radio, weekly mixes, Listen Together rooms and personalised recommendations; available on the web and Android.
 - [VinaX AI](https://www.vinaxmusic.online/vinaxai): the chat assistant built into VinaX Music.
 

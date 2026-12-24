@@ -152,7 +152,7 @@
         ],
         "inLanguage": "en-IN",
         "dateCreated": "2026-11-19",
-        "dateModified": "2026-12-23"
+        "dateModified": "2026-12-24"
       },
       {
         "@type": "ItemList",
@@ -937,7 +937,7 @@
     /* =====================================================================
        CHAPTER INTROS — pinned dark card, giant title, particle art
        ===================================================================== */
-    .chapter { position: relative; height: 170vh; }
+    .chapter { position: relative; height: 150vh; }
     .ch-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
     .ch-cv { position: absolute; inset: 0; width: 100%; height: 100%; }
     .ch-num { position: absolute; z-index: 1; top: 96px; left: var(--gx); display: flex; align-items: baseline; gap: 14px; font-family: var(--mono); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--star-2); }
@@ -1016,12 +1016,12 @@
     .org { margin-top: 6px; font-family: var(--serif); font-style: italic; font-size: 1.45rem; }
     .desc { margin-top: 10px; font-size: 1.04rem; color: var(--ink-2); }
     .meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 0; }
-    .meta li { font-family: var(--mono); font-size: .68rem; padding: 4px 11px; border: 1px solid var(--hair-2); border-radius: 999px; color: var(--ink-2); }
+    .meta li { font-family: var(--mono); font-size: .72rem; padding: 4px 11px; border: 1px solid var(--hair-2); border-radius: 999px; color: var(--ink-2); }
     .duties { display: grid; gap: 10px; margin: 22px 0 0; }
     .duties li { position: relative; padding-left: 24px; font-size: .94rem; color: var(--ink-2); }
     .duties li::before { content: ""; position: absolute; left: 0; top: .78em; width: 12px; height: 1px; background: var(--ink); }
     .duties li b { color: var(--ink); font-weight: 600; }
-    .tags { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 20px 0 26px; font-family: var(--mono); font-size: .72rem; color: var(--ink-3); }
+    .tags { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 20px 0 26px; font-family: var(--mono); font-size: .75rem; color: var(--ink-3); }
     .tags li::before { content: "/ "; opacity: .5; }
     .tlinks { display: flex; flex-wrap: wrap; gap: 14px 28px; }
     .live { display: inline-flex; align-items: center; gap: 7px; color: var(--ok); }
@@ -1076,10 +1076,10 @@
 
     /* ---------- skills marquee: pill cards, pauses on hover ---------- */
     .marquee { margin-top: clamp(48px, 6vw, 80px); overflow: hidden; padding: 8px 0 18px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-    .track { display: flex; gap: 12px; width: max-content; animation: scroll 52s linear infinite; }
+    .track { display: flex; width: max-content; animation: scroll 52s linear infinite; }   /* spacing is a margin on each pill so the -50% loop is exact */
     .marquee:hover .track { animation-play-state: paused; }
     @keyframes scroll { to { transform: translateX(-50%); } }
-    .sk { display: inline-flex; align-items: center; gap: 12px; padding: 10px 22px 10px 10px; border-radius: 999px; background: var(--paper-2); border: 1px solid var(--hair-2); font-weight: 600; font-size: .92rem; white-space: nowrap; box-shadow: 0 14px 26px -20px rgba(0,0,0,.5); }
+    .sk { display: inline-flex; align-items: center; gap: 12px; margin-right: 12px; padding: 10px 22px 10px 10px; border-radius: 999px; background: var(--paper-2); border: 1px solid var(--hair-2); font-weight: 600; font-size: .92rem; white-space: nowrap; box-shadow: 0 14px 26px -20px rgba(0,0,0,.5); }
     .sk svg { width: 36px; height: 36px; padding: 9px; border-radius: 50%; background: var(--ink); color: var(--paper); }
     .sk:nth-child(3n+2) svg { background: var(--lapis); }
     .sk:nth-child(3n) svg { background: var(--gold); color: var(--ink); }
@@ -1101,7 +1101,7 @@
     .soc .si { grid-row: span 2; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--hair-2); display: grid; place-items: center; font-size: 1.05rem; transition: background-color .3s, color .3s, border-color .3s; }
     .soc:hover .si { background: var(--c); border-color: var(--c); color: #fff; }
     .soc b { font-weight: 600; }
-    .soc small { grid-column: 2; font-family: var(--mono); font-size: .72rem; color: var(--ink-3); overflow-wrap: anywhere; }
+    .soc small { grid-column: 2; font-family: var(--mono); font-size: .75rem; color: var(--ink-3); overflow-wrap: anywhere; }
     .soc > svg { grid-row: 1 / span 2; grid-column: 3; width: 16px; height: 16px; transition: transform .35s var(--ease-out); }
     .soc:hover > svg { transform: translate(3px, -3px); }
 
@@ -1301,7 +1301,7 @@
     @media (prefers-reduced-motion: reduce) { .ch-hint { display: none; } .tile .panel { translate: none; } }
 
     /* keep panels clear of the docked Roman-numeral rail (only matters when the viewport isn't much wider than the content) */
-    .dock .paper .wrap { padding-left: max(var(--gx), calc(170px - (100vw - var(--maxw)) / 2)); }
+    .dock .paper .wrap { --pl: max(var(--gx), calc(170px - (100vw - var(--maxw)) / 2)); padding-left: var(--pl); }
 
     /* =====================================================================
        OPENING INTRO — a short boot sequence built from the three roles:
@@ -1412,7 +1412,7 @@
     @keyframes chtag { 0% { opacity: 0; translate: -50% 6px; } 25%, 70% { opacity: 1; translate: -50% 0; } 100% { opacity: 0; translate: -50% -6px; } }
 
     #experience .sec-body .wrap { position: relative; }
-    .xp-line { position: absolute; left: calc(var(--gx) * .45); width: 1px; background: rgba(236,232,220,.12); pointer-events: none; }
+    .xp-line { position: absolute; left: calc(var(--pl, var(--gx)) - 22px); width: 1px; background: rgba(236,232,220,.12); pointer-events: none; }
     .xp-line > i { position: absolute; inset: 0; background: linear-gradient(var(--gold-l), var(--gold)); transform-origin: 50% 0; transform: scaleY(var(--p, 0)); box-shadow: 0 0 10px rgba(227,200,142,.6); }
     .xp-dot { position: absolute; left: -5px; width: 11px; height: 11px; border-radius: 50%; border: 1px solid rgba(236,232,220,.3); background: #0B0B0C; transition: background-color .4s, border-color .4s, box-shadow .4s, scale .4s var(--ease-out); }
     .xp-dot.on { background: var(--gold-l); border-color: var(--gold-l); box-shadow: 0 0 0 5px rgba(227,200,142,.15), 0 0 14px rgba(227,200,142,.7); scale: 1.15; }
@@ -1475,7 +1475,245 @@
       .paper :is(.ann, .row):active { scale: .99; }
     }
     @media (prefers-reduced-motion: reduce) { .figure .niche img { clip-path: none !important; } .figure .niche::before, .trail, .ch-wipe { display: none; } }
+
+    /* =====================================================================
+       ROUND 4 — polish pass: layout fixes, a section dock for phones,
+       lighter rendering and a few new reveals. These rules come last on
+       purpose, so they win over the blocks above.
+       ===================================================================== */
+    /* anything scrolled out of view stops animating (class set by script) */
+    .paused, .paused *, .paused *::before, .paused *::after { animation-play-state: paused !important; }
+
+    /* fixes: links no longer sit on the last bullet; the laptop clears the scroll cue */
+    .duties + .tlinks, .duties + .tlink { margin-top: 24px; }
+    .o-laptop { left: 30vw; }
+    .paper .ed em { color: var(--gold-l); }
+    .meta li:empty { display: none; }
+    .meta .ten { color: var(--gold-l); border-color: rgba(227,200,142,.38); }
+
+    /* press feedback on every pointer type */
+    .btn { transition: background-color .3s, color .3s, border-color .3s, scale .25s var(--ease-out); }
+    .pill { transition: background-color .3s, color .3s, scale .25s var(--ease-out); }
+    .hbtn { transition: background-color .3s, border-color .3s, scale .25s var(--ease-out); }
+    .copy { transition: color .2s, border-color .2s, scale .25s var(--ease-out); }
+    :is(.btn, .pill, .hbtn, .copy):active { scale: .96; }
+    .btn { white-space: nowrap; }
+    @media (max-width: 600px) { .mail-row .acts > * { flex: 1 1 auto; } }
+
+    /* header: the Sections button names the chapter you are in; the search button shows its key */
+    .sec-cur { display: inline-flex; align-items: baseline; gap: 7px; white-space: nowrap; }
+    .sec-cur .rn { min-width: 0; font-size: 1.02rem; color: var(--gold-l); }
+    .sec-cur .rn:empty { display: none; }
+    .sec-cur.swap { animation: curswap .5s var(--ease-out); }
+    @keyframes curswap { from { opacity: 0; transform: translateY(8px); } }
+    @media (min-width: 901px) and (hover: hover) {
+      .hbtn.icon.k { width: auto; padding: 0 10px 0 12px; }
+      .hbtn.icon.k kbd { padding: 2px 6px; border: 1px solid var(--line); border-radius: 5px; opacity: .8; }
+    }
+    @media (hover: none) { .hbtn kbd { display: none; } }
+
+    /* search dialog: opens with a short settle; arrow keys move the highlight */
+    #find[open] { animation: findin .4s var(--ease-out); }
+    #find[open]::backdrop { animation: fadein .3s ease-out; }
+    @keyframes findin { from { opacity: 0; transform: translateY(-14px) scale(.97); } }
+    @keyframes fadein { from { opacity: 0; } }
+    #findList a.sel { background-color: rgba(236,232,220,.08); box-shadow: inset 2px 0 0 var(--gold-l); }
+    .find-ft { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 11px 18px; border-top: 1px solid var(--hair-2); font-family: var(--mono); font-size: .68rem; color: var(--ink-3); }
+    .find-ft kbd { font: inherit; padding: 2px 6px; margin-right: 6px; border: 1px solid var(--hair-2); border-radius: 5px; }
+    @media (hover: none) { .find-ft { display: none; } }
+
+    /* chapter titles rise letter by letter as each chapter arrives */
+    .ch-title { clip-path: inset(-14% -6% -30% -6%); }
+    .ch-title .cl { display: inline-block; transform: translate3d(0, 140%, 0) rotate(7deg); transform-origin: 0 100%; transition: transform 1s var(--ease-out); transition-delay: calc(var(--i) * .04s); }
+    .chapter.on .ch-title .cl { transform: none; }
+
+    /* line art draws itself; the role terminals print line by line */
+    .art svg.lines { stroke-dasharray: 1600; stroke-dashoffset: 1600; transition: stroke-dashoffset 2.8s cubic-bezier(.3, .6, .2, 1) .3s; }
+    [data-reveal="media"].in svg.lines { stroke-dashoffset: 0; }
+    .pt-body .tl { display: inline-block; opacity: 0; transform: translateY(7px); transition: opacity .45s var(--ease), transform .6s var(--ease-out); transition-delay: calc(.5s + var(--i) * .17s); }
+    .in > .pt-body .tl { opacity: 1; transform: none; }
+    .pt-body .caret { width: 7px; height: 1em; margin-left: 0; vertical-align: -2px; }
+
+    /* skills marquee: two rows that pass each other */
+    .marquee { display: grid; gap: 12px; }
+    .track.rev { animation-direction: reverse; }
+
+    /* a slow twinkle on the far star layer */
+    .stars::after { animation: twinkle 5.5s ease-in-out infinite alternate; }
+    @keyframes twinkle { from { opacity: .65; } to { opacity: .2; } }
+
+    /* cheaper glass: the pills never stop moving and the cards tilt while you scroll, so a blur behind them was recomputed
+       on every frame (the main cost on large and 4K screens). They keep the sheen, border and highlight over a dark tint.
+       Real blur stays where it is small or still: header, menus, dock, hero card and the panels over the art. */
+    .paper .sk { -webkit-backdrop-filter: none; backdrop-filter: none; background: linear-gradient(160deg, rgba(255,255,255,.075), rgba(255,255,255,.02) 60%), #10121B; }
+    .paper :is(.stats, .facts, .ann, .row, .mail-row, .soc) { -webkit-backdrop-filter: none; backdrop-filter: none; background-color: rgba(13,15,23,.72); }
+    /* the film grain shifts by 4% of its size, so 6% of overhang is enough (it used to be a layer four screens large) */
+    .grain { inset: -6%; }
+
+    /* phones and tablets: a section dock under the thumb — the counterpart of the desktop rail */
+    .mdock { display: none; }
+    @media (max-width: 900px) {
+      .mdock { position: fixed; left: 0; right: 0; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 58; display: flex; width: fit-content; max-width: calc(100vw - 20px); margin: 0 auto; padding: 5px; border-radius: 999px; --focus: var(--gold-l);
+        background: rgba(12,14,22,.8); border: 1px solid rgba(236,232,220,.16); box-shadow: 0 18px 40px -14px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.08);
+        -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%);
+        transform: translateY(170%); opacity: 0; visibility: hidden; transition: transform .55s var(--ease-out), opacity .3s, visibility 0s linear .55s; }
+      .mdock.show { transform: none; opacity: 1; visibility: visible; transition: transform .55s var(--ease-out), opacity .3s, visibility 0s; }
+      .mdock a { display: grid; grid-template-columns: auto 0fr; justify-content: center; align-items: center; height: 44px; min-width: 40px; padding: 0 11px; border-radius: 999px; color: var(--star-2);
+        transition: grid-template-columns .45s var(--ease-out), background-color .3s, color .3s; }
+      .mdock .rn { min-width: 0; text-align: center; font-size: 1.12rem; }
+      .mdock .nm { overflow: hidden; min-width: 0; white-space: nowrap; font-size: .8rem; font-weight: 600; opacity: 0; transition: opacity .3s; }
+      .mdock .nm::before { content: ""; display: inline-block; width: 7px; }
+      .mdock a.active { grid-template-columns: auto 1fr; background: var(--gold-l); color: #0B0B0C; }
+      .mdock a.active .nm { opacity: 1; }
+      #top { right: 14px; bottom: calc(max(12px, env(safe-area-inset-bottom)) + 68px); }
+      footer { padding-bottom: 96px; }
+      /* hero: the laptop used to hide behind the card; the lower placard clears the card edge */
+      .o-laptop { display: none; }
+      .p2 { bottom: 17%; }
+      /* chapter intros: the hint moves beside the chapter number, out of the scene */
+      .ch-hint { left: auto; right: var(--gx); top: 118px; bottom: auto; }
+      .ch-hint::before { display: none; }
+      /* lighter rendering on small GPUs: no film grain, no blur behind the floating icon tiles */
+      .grain { display: none; }
+      .glyph { -webkit-backdrop-filter: none; backdrop-filter: none; }
+    }
+    @media (max-width: 370px) { .mdock a { min-width: 36px; padding: 0 9px; } }
+    @media (max-width: 340px) { .mdock a.active { grid-template-columns: auto 0fr; } .mdock a.active .nm { opacity: 0; } }
+    @media (hover: none) { .f-soc a { width: 40px; height: 40px; } .hbtn { height: 40px; } .hbtn.icon { width: 40px; } .pill { height: 40px; } }
+    @media (prefers-reduced-motion: reduce) { .ch-title .cl, .pt-body .tl { transform: none !important; opacity: 1 !important; } .art svg.lines { stroke-dashoffset: 0 !important; } }
+
+    /* =====================================================================
+       ROUND 5 — more motion, more to read: role ticker, a terminal you can
+       type in, timeline, VinaX numbers with live npm figures, common
+       questions and contact extras; drifting glows, edge beams, a reading
+       light on the About text, tag cascades and copy sparks.
+       ===================================================================== */
+    /* drifting glows behind every section body (transform only; they stop when the section is off screen) */
+    .sec-body { overflow: clip; }
+    .sec-body::before, .sec-body::after { content: ""; position: absolute; z-index: 0; pointer-events: none; border-radius: 50%; will-change: transform; }
+    .sec-body::before { right: -12vw; top: 4%; width: 52vw; height: 52vw; max-width: 900px; max-height: 900px; background: radial-gradient(closest-side, rgba(52,84,230,.2), rgba(52,84,230,.06) 55%, transparent); animation: aur-a 24s ease-in-out infinite alternate; }
+    .sec-body::after { left: -14vw; bottom: 2%; width: 46vw; height: 46vw; max-width: 800px; max-height: 800px; background: radial-gradient(closest-side, rgba(227,200,142,.13), rgba(150,90,200,.06) 55%, transparent); animation: aur-b 30s ease-in-out infinite alternate; }
+    @keyframes aur-a { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-16vw, 22vh, 0) scale(1.25); } }
+    @keyframes aur-b { from { transform: translate3d(0, 0, 0) scale(1.1); } to { transform: translate3d(20vw, -18vh, 0) scale(.9); } }
+    .sec-body > * { position: relative; z-index: 1; }
+
+    /* role ticker: one line of large outlined type under the numbers; it speeds up with the scroll */
+    .ticker { overflow: hidden; margin-top: clamp(40px, 6vw, 84px); padding: 6px 0 10px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+    .ticker .track { align-items: center; }
+    .ticker .track > span { margin: 0 .42em; font-family: var(--serif); font-style: italic; font-size: clamp(2.8rem, 7.2vw, 6.6rem); line-height: 1.12; letter-spacing: -.02em; white-space: nowrap; color: transparent; -webkit-text-stroke: 1px rgba(236,232,220,.45); }
+    .ticker .track > span:nth-of-type(even) { color: var(--gold-l); -webkit-text-stroke: 0; }
+    .ticker .track > i { flex: none; width: clamp(8px, 1vw, 14px); height: clamp(8px, 1vw, 14px); rotate: 45deg; background: var(--gold-l); opacity: .8; }
+
+    /* about terminal: a fixed-height screen that scrolls like a real one; type a command or tap one */
+    .term .term-body { height: 270px; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(236,232,220,.22) transparent; }
+    .term-in { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid transparent; transition: border-color .3s; }
+    .term-in[hidden], .meta .lv[hidden] { display: none; }
+    .term-in:focus-within { border-bottom-color: rgba(227,200,142,.55); }
+    .term-in input { flex: 1; min-width: 0; padding: 2px 0; border: 0; background: none; color: var(--star); font: inherit; caret-color: var(--gold-l); }
+    .term-in input::placeholder { color: rgba(236,232,220,.42); }
+    .term-in input:focus { outline: none; }
+    #termLog .ln { animation: lnin .32s var(--ease-out) both; animation-delay: calc(var(--i, 0) * .045s); }
+    @keyframes lnin { from { opacity: 0; transform: translateY(5px); } }
+    #termLog a { color: #A5F3C0; text-decoration: underline; text-underline-offset: 3px; }
+    .term-cmds { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px 12px; border-top: 1px solid rgba(255,255,255,.1); }
+    .term-cmds button { padding: 5px 11px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.05); font-family: var(--mono); font-size: .72rem; color: var(--star-2); transition: color .2s, border-color .2s, background-color .2s, opacity .4s, scale .2s var(--ease-out); }
+    .term-cmds button:disabled { opacity: .35; }
+    .term-cmds button:not(:disabled):hover { color: #0B0B0C; background: var(--gold-l); border-color: var(--gold-l); }
+    .term-cmds button:active { scale: .94; }
+    @media (hover: none) { .term-cmds button { padding: 8px 13px; } }
+
+    /* about: timeline (the line draws itself, milestones arrive in order) */
+    .tl-wrap { margin-top: clamp(56px, 7vw, 100px); }
+    .tline { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; margin-top: 30px; padding-top: 34px; }
+    .tline::before, .tline::after { content: ""; position: absolute; left: 0; right: 0; top: 5px; height: 1px; }
+    .tline::before { background: var(--hair-2); }
+    .tline::after { top: 4px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--gold-l), rgba(227,200,142,.25)); box-shadow: 0 0 12px rgba(227,200,142,.45); transform: scaleX(0); transform-origin: 0 50%; transition: transform 2.4s var(--ease-out) .15s; }
+    .tl-wrap.in .tline::after { transform: none; }
+    .tline li { position: relative; opacity: 0; transform: translateY(14px); transition: opacity .6s var(--ease), transform .8s var(--ease-out); transition-delay: calc(.25s + var(--i) * .3s); }
+    .tl-wrap.in .tline li { opacity: 1; transform: none; }
+    .tline li::before { content: ""; position: absolute; left: 0; top: -34px; width: 11px; height: 11px; border-radius: 50%; background: #0B0B0C; border: 1px solid var(--gold-l); box-shadow: 0 0 0 4px rgba(227,200,142,.12); transition: background-color .3s, box-shadow .3s; }
+    .tline li:hover::before, .tline li:last-child::before { background: var(--gold-l); box-shadow: 0 0 0 5px rgba(227,200,142,.16), 0 0 14px rgba(227,200,142,.7); }
+    .tl-d { display: block; font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; color: var(--gold-l); }
+    .tline b { display: block; margin-top: 7px; font-weight: 600; font-size: .98rem; line-height: 1.28; letter-spacing: -.01em; }
+    .tline small { display: block; margin-top: 5px; font-size: .84rem; line-height: 1.4; color: var(--ink-3); }
+    @media (max-width: 900px) {
+      .tline { grid-template-columns: 1fr; gap: 22px; padding: 0 0 0 30px; }
+      .tline::before, .tline::after { left: 5px; right: auto; top: 6px; bottom: 6px; width: 1px; height: auto; }
+      .tline::after { left: 4px; width: 3px; transform: scaleY(0); transform-origin: 50% 0; }
+      .tline li::before { left: -30px; top: 3px; }
+      .tline li { transition-delay: calc(.2s + var(--i) * .16s); }
+    }
+
+    /* projects: live npm chips, the run note, and VinaX in numbers */
+    .meta .lv { display: inline-flex; align-items: center; gap: 7px; color: var(--ok); border-color: rgba(74,222,155,.38); }
+    .meta .lv::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
+    .prompt .pr-note { display: block; padding: 10px 6px 2px; font-family: var(--mono); font-size: .7rem; color: var(--star-2); }
+    .pr-note code { color: var(--gold-l); }
+    .stats.vx { margin-top: 22px; }
+    .stats.vx .stat b { font-size: clamp(3rem, 5.6vw, 5.4rem); }
+    .stat b .odo-c { display: inline-block; }
+    @media (min-width: 901px) { .stats.vx { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); } }
+    @media (hover: hover) { .stat b { transition: translate .5s var(--ease-out), color .35s; } .stat:hover b { translate: 0 -6px; color: var(--gold-l); } }
+
+    /* contact: local time, save and share, common questions */
+    .c-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-top: 16px; }
+    .c-time { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: .76rem; letter-spacing: .04em; color: var(--ink-3); }
+    .c-time svg { width: 15px; height: 15px; color: var(--gold-l); }
+    .c-time b { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+    .c-acts { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn.sm { height: 40px; padding: 0 16px; font-size: .82rem; }
+    .faq { margin-top: clamp(56px, 7vw, 96px); }
+    .faq-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 24px; align-items: start; }
+    .faq-col { display: grid; gap: 12px; align-content: start; }
+    .qa { position: relative; border-radius: 16px; background: var(--glass); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.07); transition: border-color .3s; }
+    .qa.open { border-color: rgba(227,200,142,.35); }
+    .qa h3 { font: inherit; }
+    .qa button { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; padding: 17px 20px; border-radius: inherit; text-align: left; font-weight: 600; font-size: 1rem; }
+    .qa .pm { position: relative; flex: none; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--hair-2); transition: rotate .45s var(--ease-out), background-color .3s, border-color .3s, color .3s; }
+    .qa .pm::before, .qa .pm::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 1.5px; margin: -.75px 0 0 -5px; background: currentColor; transition: rotate .45s var(--ease-out), opacity .3s; }
+    .qa .pm::after { rotate: 90deg; }
+    .qa.open .pm { rotate: 180deg; background: var(--gold-l); border-color: var(--gold-l); color: #0B0B0C; }
+    .qa.open .pm::after { rotate: 0deg; opacity: 0; }
+    .qa-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s var(--ease-out); }
+    .qa.open .qa-a { grid-template-rows: 1fr; }
+    .qa-a > div { min-height: 0; overflow: hidden; visibility: hidden; transition: visibility 0s linear .5s; }
+    .qa.open .qa-a > div { visibility: visible; transition-delay: 0s; }
+    .qa-a p { max-width: 62ch; padding: 0 20px 19px; color: var(--ink-2); opacity: 0; transform: translateY(6px); transition: opacity .4s var(--ease) .1s, transform .5s var(--ease-out) .1s; }
+    .qa.open .qa-a p { opacity: 1; transform: none; }
+    .qa-a code { font-family: var(--mono); font-size: .86em; padding: 2px 7px; border-radius: 6px; background: rgba(255,255,255,.08); }
+    @media (max-width: 900px) { .faq-list { grid-template-columns: 1fr; } }
+
+    /* reading light: About's words brighten as the paragraph crosses the screen */
+    .rw .w { opacity: .24; transition: opacity .5s var(--ease); }
+    .rw .w.on { opacity: 1; }
+
+    /* tags arrive one after another */
+    .tags[data-reveal] li { opacity: 0; transform: translateY(8px); transition: opacity .45s var(--ease), transform .55s var(--ease-out); transition-delay: calc(.15s + var(--i, 0) * .05s); }
+    .tags.in li { opacity: 1; transform: none; }
+
+    /* edge beam: a light runs round the border of the card under the pointer */
+    @property --beam { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+    .paper :is(.soc, .facts, .mail-row) { position: relative; }
+    @media (hover: hover) {
+      .paper :is(.ann, .row, .soc, .facts, .mail-row, .qa)::before { content: ""; position: absolute; inset: -1px; z-index: 3; padding: 1px; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .45s;
+        background: conic-gradient(from var(--beam), transparent 0 74%, rgba(227,200,142,.9) 90%, #FFF6DF 96%, transparent 100%);
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+      .paper :is(.ann, .row, .soc, .facts, .mail-row, .qa):hover::before { opacity: 1; animation: beam 3.4s linear infinite; }
+    }
+    @keyframes beam { to { --beam: 360deg; } }
+
+    /* hero card: a soft light follows the pointer */
+    @property --fo { syntax: "<number>"; inherits: true; initial-value: 0; }
+    .frame { background-image: radial-gradient(460px circle at var(--fx, 50%) var(--fy, 50%), rgba(227,200,142, calc(var(--fo, 0) * .09)), transparent 65%); transition: --fo .5s; }
+    .frame.lit { --fo: 1; }
+
+    /* copy: a burst of sparks from the button */
+    .spark { position: fixed; left: 0; top: 0; z-index: 96; width: 0; height: 0; pointer-events: none; }
+    .spark i { position: absolute; left: -2.5px; top: -2.5px; width: 5px; height: 5px; border-radius: 50%; background: var(--gold-l); box-shadow: 0 0 8px rgba(227,200,142,.9); animation: spark .75s var(--ease-out) forwards; }
+    @keyframes spark { to { transform: translate(var(--dx), var(--dy)) scale(.2); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .rw .w, .tags[data-reveal] li, .tline li, .qa-a p { opacity: 1 !important; transform: none !important; } .tline::after { transform: none !important; } }
   </style>
+  <noscript><style>.qa-a { grid-template-rows: 1fr; } .qa-a > div { visibility: visible; } .qa-a p { opacity: 1; transform: none; }</style></noscript>
 </head>
 <body>
   <a href="#main" class="skip">Skip to content</a>
@@ -1713,6 +1951,9 @@
     <symbol id="apps-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
     <symbol id="bot-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4M8 16h.01M16 16h.01"/></symbol>
     <symbol id="cap-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></symbol>
+    <symbol id="clock-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="save-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="share-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></symbol>
     <!-- UI -->
     <symbol id="chev-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
     <symbol id="search-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
@@ -1729,8 +1970,8 @@
   <header class="hdr on-dark" id="hdr">
     <a href="#home" class="brand" aria-label="SV Sirimilla Vinay, back to top"><b>SV</b><span>Sirimilla Vinay</span></a>
     <div class="hdr-mid">
-      <button class="hbtn" id="secBtn" type="button" aria-expanded="false" aria-controls="secMenu">Sections <svg class="chev"><use href="#chev-i"/></svg></button>
-      <button class="hbtn icon" id="findBtn" type="button" aria-label="Search sections and links" aria-haspopup="dialog"><svg><use href="#search-i"/></svg></button>
+      <button class="hbtn" id="secBtn" type="button" aria-expanded="false" aria-controls="secMenu" aria-label="Sections menu"><span class="sec-cur"><span class="rn" aria-hidden="true"></span><span class="nm">Sections</span></span> <svg class="chev" aria-hidden="true"><use href="#chev-i"/></svg></button>
+      <button class="hbtn icon k" id="findBtn" type="button" aria-label="Search sections and links" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#search-i"/></svg><kbd aria-hidden="true">/</kbd></button>
       <nav class="sec-menu" id="secMenu" aria-label="Main">
         <ul>
           <li><a href="#about"><span class="rn">I</span>About</a></li>
@@ -1748,7 +1989,7 @@
   </header>
 
   <!-- effect: Roman-numeral side rail. Starts on top of the hero index, fans out, then docks left -->
-  <nav class="rail" id="rail" aria-label="Section index">
+  <nav class="rail on-dark" id="rail" aria-label="Section index">
     <a class="idx-a" href="#about"><span class="rn">I</span><span class="lb">About</span><i class="dot"></i></a>
     <a class="idx-a" href="#experience"><span class="rn">II</span><span class="lb">Experience</span><i class="dot"></i></a>
     <a class="idx-a" href="#projects"><span class="rn">III</span><span class="lb">Projects</span><i class="dot"></i></a>
@@ -1847,6 +2088,12 @@
           <li class="stat"><span class="k">04</span><b data-count="6">0</b><span>Core skill areas</span></li>
         </ul>
       </div>
+      <!-- role ticker: large outlined type (decorative; the same words are in the hero and About) -->
+      <div class="ticker" aria-hidden="true">
+        <div class="track" data-speed="95">
+          <span>Network Administrator</span><i></i><span>Product Listing Manager</span><i></i><span>Builder of VinaX</span><i></i><span>Hyderabad, India</span><i></i>
+        </div>
+      </div>
     </section>
 
     <!-- ============ I · ABOUT ============ -->
@@ -1885,8 +2132,27 @@
             <div class="art tone-lapis" data-art="about" data-reveal="media"><div class="zoom"><div class="paint"></div><svg class="lines" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#art-persp"/></svg></div></div>
             <div class="term glass panel">
               <div class="pt-top"><i></i><i></i><i></i><span>vinay@sv-net: ~</span></div>
-              <div class="term-body" id="term" role="img" aria-label="Terminal summary: Sirimilla Vinay holds three roles: Network Administrator at SportsMart.com, Network Administrator at Jobways.com, and Product Listing Manager at SportsMart.com. Builder of VinaX."></div>
+              <div class="term-body" id="termBody">
+                <div id="term" role="img" aria-label="Terminal summary: Sirimilla Vinay holds three roles: Network Administrator at SportsMart.com, Network Administrator at Jobways.com, and Product Listing Manager at SportsMart.com. Builder of VinaX."></div>
+                <div id="termLog" role="log" aria-live="polite" aria-label="Terminal output"></div>
+                <form class="term-in" id="termForm" hidden><span class="p" aria-hidden="true">$</span><input id="termInput" type="text" name="cmd" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="type help, then Enter" aria-label="Terminal command. Type help for the list of commands." /></form>
+              </div>
+              <div class="term-cmds" id="termCmds" role="group" aria-label="Terminal commands"></div>
             </div>
+          </div>
+        </div>
+        <!-- timeline: the same dates as Education and Experience, in one line -->
+        <div class="wrap">
+          <div class="tl-wrap" data-reveal="tl">
+            <p class="eyebrow">Timeline</p>
+            <ol class="tline">
+              <li style="--i:0"><span class="tl-d">Apr 2023</span><b>Secondary School Certificate</b><small>TSTWR School (Boys), Maripeda</small></li>
+              <li style="--i:1"><span class="tl-d">Aug 2023</span><b>COPA programme begins</b><small>Govt. ITI, Mahabubabad</small></li>
+              <li style="--i:2"><span class="tl-d">Jul 2024</span><b>National Trade Certificate</b><small>All India Trade Test passed</small></li>
+              <li style="--i:3"><span class="tl-d">Sep 2024</span><b>Network Administrator</b><small>Jobways.com</small></li>
+              <li style="--i:4"><span class="tl-d">Jul 2025</span><b>Network Administrator and Product Listing Manager</b><small>SportsMart.com</small></li>
+              <li style="--i:5"><span class="tl-d">Oct 2026</span><b>VinaX Code</b><small>Published on npm</small></li>
+            </ol>
           </div>
         </div>
       </div>
@@ -1912,7 +2178,7 @@
           <article class="ann">
             <div class="tile">
               <div class="art tone-dawn" data-art="exp-sportsmart" data-reveal="media"><div class="zoom"><div class="paint"></div><svg class="lines" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#art-colonnade"/></svg></div></div>
-              <div class="glass panel" aria-hidden="true">
+              <div class="glass panel" aria-hidden="true" data-reveal="term">
                 <div class="pt-top"><i></i><i></i><i></i><span>vinay@sportsmart: ~</span></div>
                 <div class="pt-body"><span class="p">$</span> cat roles/01.txt
 <span class="k">role    </span> Network Administrator
@@ -1925,7 +2191,8 @@
               <p class="eyebrow"><span class="live"><span class="dot"></span>Current</span>Role 01 · Jul 2025 — Present</p>
               <h3>Network Administrator</h3>
               <p class="org">SportsMart.com</p>
-              <ul class="meta"><li>Full-time</li><li>On-site</li><li>Hyderabad, Telangana</li></ul>
+              <p class="desc">Run the office network that SportsMart.com's staff and e-commerce operations depend on.</p>
+              <ul class="meta"><li class="ten" data-since="2025-07"></li><li>Full-time</li><li>On-site</li><li>Hyderabad, Telangana</li></ul>
               <ul class="duties" data-reveal="stagger">
                 <li>Administer the office <b>LAN and Wi-Fi</b>, keeping staff and business systems online throughout the working day.</li>
                 <li>Configure and maintain <b>routers, switches and access points</b>; manage IP addressing, DHCP and DNS.</li>
@@ -1940,7 +2207,7 @@
           <article class="ann flip">
             <div class="tile">
               <div class="art tone-verd" data-art="exp-jobways" data-reveal="media"><div class="zoom"><div class="paint"></div><svg class="lines" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#art-persp"/></svg></div></div>
-              <div class="glass panel" aria-hidden="true">
+              <div class="glass panel" aria-hidden="true" data-reveal="term">
                 <div class="pt-top"><i></i><i></i><i></i><span>vinay@jobways: ~</span></div>
                 <div class="pt-body"><span class="p">$</span> cat roles/02.txt
 <span class="k">role    </span> Network Administrator
@@ -1953,7 +2220,8 @@
               <p class="eyebrow"><span class="live"><span class="dot"></span>Current</span>Role 02 · Sep 2024 — Present</p>
               <h3>Network Administrator</h3>
               <p class="org">Jobways.com</p>
-              <ul class="meta"><li>Full-time</li><li>On-site</li><li>Hyderabad, Telangana</li></ul>
+              <p class="desc">Run the office's wired and wireless network, from installation to documentation.</p>
+              <ul class="meta"><li class="ten" data-since="2024-09"></li><li>Full-time</li><li>On-site</li><li>Hyderabad, Telangana</li></ul>
               <ul class="duties" data-reveal="stagger">
                 <li>Install, configure and maintain the office's <b>wired and wireless network</b>.</li>
                 <li>Onboard new staff and devices with <b>network access, IP assignment, printers</b> and shared resources.</li>
@@ -1969,7 +2237,7 @@
           <article class="ann">
             <div class="tile">
               <div class="art tone-dusk" data-art="exp-listing" data-reveal="media"><div class="zoom"><div class="paint"></div><svg class="lines" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#art-colonnade"/></svg></div></div>
-              <div class="glass panel" aria-hidden="true">
+              <div class="glass panel" aria-hidden="true" data-reveal="term">
                 <div class="pt-top"><i></i><i></i><i></i><span>vinay@sportsmart: ~/catalog</span></div>
                 <div class="pt-body"><span class="p">$</span> cat roles/03.txt
 <span class="k">role    </span> Product Listing Manager
@@ -1982,7 +2250,8 @@
               <p class="eyebrow"><span class="live"><span class="dot"></span>Current</span>Role 03 · Jul 2025 — Present</p>
               <h3>Product Listing Manager</h3>
               <p class="org">SportsMart.com</p>
-              <ul class="meta"><li>E-commerce</li><li>Hyderabad, Telangana</li></ul>
+              <p class="desc">Keep SportsMart.com's product catalog accurate, consistent and ready to sell.</p>
+              <ul class="meta"><li class="ten" data-since="2025-07"></li><li>E-commerce</li><li>Hyderabad, Telangana</li></ul>
               <ul class="duties" data-reveal="stagger">
                 <li>Create and publish <b>product listings</b> with accurate titles, descriptions, specifications and pricing.</li>
                 <li>Keep the <b>catalog well organised</b> and consistent across every category.</li>
@@ -2022,12 +2291,14 @@
               <div class="glass panel prompt">
                 <span class="pr-lbl">Install in one line</span>
                 <div class="cmd"><code>npm i -g vinax-code</code><button class="copy" type="button" data-copy="npm i -g vinax-code" aria-label="Copy the VinaX Code install command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copy</span></button></div>
+                <span class="pr-note">Then start it with <code>vinax</code></span>
               </div>
             </div>
             <div class="ann-body" data-reveal="up">
               <p class="eyebrow"><span class="live"><span class="dot"></span>npm · v2</span>Project 01</p>
               <h3><span class="mini" aria-hidden="true"><svg><use href="#code-i"/></svg></span>VinaX Code</h3>
               <p class="desc">An AI coding assistant that runs in your terminal.</p>
+              <ul class="meta npm"><li class="lv" data-npm="version" hidden></li><li class="lv" data-npm="dl" hidden></li><li>MIT licence</li><li>Node.js 20+</li></ul>
               <ul class="duties" data-reveal="stagger">
                 <li>Reads your codebase, <b>edits files and runs commands</b> to complete multi-step tasks.</li>
                 <li>Works with free and paid models from <b>Groq, NVIDIA NIM, OpenRouter, Gemini, Anthropic and OpenAI</b>.</li>
@@ -2063,12 +2334,21 @@
                 <li><b>Listen Together</b> rooms and personalised recommendations.</li>
                 <li>Available on the web and <b>Android</b>, with VinaX AI built in.</li>
               </ul>
+              <ul class="tags"><li>Web</li><li>Android</li><li>12 languages</li><li>Synced lyrics</li><li>Listen Together</li></ul>
               <div class="tlinks">
                 <a class="tlink" href="https://www.vinaxmusic.online/" target="_blank" rel="noopener">Listen on VinaX Music <svg><use href="#arrow-ur"/></svg></a>
                 <a class="tlink" href="https://www.vinaxmusic.online/vinaxai" target="_blank" rel="noopener">Try VinaX AI <svg><use href="#arrow-ur"/></svg></a>
               </div>
             </div>
           </article>
+
+          <!-- VinaX in numbers: counts taken from the two cards above; the last one is read live from npm and stays hidden if that fails -->
+          <ul class="stats vx" data-reveal="stagger" aria-label="VinaX in numbers">
+            <li class="stat"><span class="k">01</span><b data-count="6">0</b><span>AI model providers in VinaX Code</span></li>
+            <li class="stat"><span class="k">02</span><b data-count="3">0</b><span>Operating systems supported</span></li>
+            <li class="stat"><span class="k">03</span><b data-count="12">0</b><span>Languages on VinaX Music</span></li>
+            <li class="stat" data-npm-stat hidden><span class="k">04</span><b data-count="0">0</b><span>npm downloads last week</span></li>
+          </ul>
         </div>
       </div>
     </section>
@@ -2122,7 +2402,7 @@
             </article>
           </div>
         </div>
-        <!-- looping marquee of pill cards (pauses on hover) -->
+        <!-- two looping rows of pill cards that pass each other (pause on hover) -->
         <div class="marquee" aria-hidden="true">
           <div class="track">
             <span class="sk"><svg><use href="#net-i"/></svg>Computer Networking</span>
@@ -2135,6 +2415,8 @@
             <span class="sk"><svg><use href="#kb-i"/></svg>Data Entry</span>
             <span class="sk"><svg><use href="#tag-i"/></svg>Product Listing</span>
             <span class="sk"><svg><use href="#ai-i"/></svg>AI Tools</span>
+          </div>
+          <div class="track rev">
             <span class="sk"><svg><use href="#net-i"/></svg>Cisco</span>
             <span class="sk"><svg><use href="#cloud-i"/></svg>Cloudflare</span>
             <span class="sk"><svg><use href="#cloud-i"/></svg>Oracle Cloud</span>
@@ -2211,6 +2493,13 @@
               <a class="btn pri magnetic" href="mailto:sirimillavinay56@gmail.com">Send email <svg class="mv"><use href="#arrow"/></svg></a>
             </div>
           </div>
+          <div class="c-row" data-reveal="up">
+            <p class="c-time"><svg aria-hidden="true"><use href="#clock-i"/></svg>Local time in Hyderabad <b id="cTime">IST</b></p>
+            <div class="c-acts">
+              <button class="btn sec sm" type="button" id="vcardBtn"><svg aria-hidden="true"><use href="#save-i"/></svg><span>Save contact</span></button>
+              <button class="btn sec sm" type="button" id="shareBtn"><svg aria-hidden="true"><use href="#share-i"/></svg><span>Share this page</span></button>
+            </div>
+          </div>
           <div class="soc-list" data-reveal="stagger">
             <a class="soc" style="--c:#24292f" href="https://github.com/Vinay1812007" target="_blank" rel="me noopener"><span class="si"><svg class="i"><use href="#gh"/></svg></span><b>GitHub</b><small>Vinay1812007</small><svg aria-hidden="true"><use href="#arrow-ur"/></svg></a>
             <a class="soc" style="--c:#0a66c2" href="https://www.linkedin.com/in/sirimillavinay" target="_blank" rel="me noopener"><span class="si"><svg class="i"><use href="#li"/></svg></span><b>LinkedIn</b><small>sirimillavinay</small><svg aria-hidden="true"><use href="#arrow-ur"/></svg></a>
@@ -2218,6 +2507,22 @@
             <a class="soc" style="--c:#1877f2" href="https://www.facebook.com/vinay.sirimilla.10" target="_blank" rel="me noopener"><span class="si"><svg class="i"><use href="#fb"/></svg></span><b>Facebook</b><small>vinay.sirimilla.10</small><svg aria-hidden="true"><use href="#arrow-ur"/></svg></a>
             <a class="soc" style="--c:#0B0B0C" href="https://x.com/VINaYKINg1870" target="_blank" rel="me noopener"><span class="si"><svg class="i"><use href="#x"/></svg></span><b>X</b><small>@VINaYKINg1870</small><svg aria-hidden="true"><use href="#arrow-ur"/></svg></a>
             <a class="soc" style="--c:#ff0033" href="https://www.youtube.com/@ALLINONEWITHVINAY" target="_blank" rel="me noopener"><span class="si"><svg class="i"><use href="#yt"/></svg></span><b>YouTube</b><small>@ALLINONEWITHVINAY</small><svg aria-hidden="true"><use href="#arrow-ur"/></svg></a>
+          </div>
+          <!-- common questions: the same answers as the sections above, in short form -->
+          <div class="faq" data-reveal="up">
+            <p class="eyebrow">Common questions</p>
+            <div class="faq-list">
+            <div class="faq-col">
+              <div class="qa open"><h3><button type="button" id="qa1b" aria-expanded="true" aria-controls="qa1">What do you do?<i class="pm" aria-hidden="true"></i></button></h3><div class="qa-a" id="qa1" role="region" aria-labelledby="qa1b"><div><p>I'm a Network Administrator at SportsMart.com and Jobways.com, and Product Listing Manager at SportsMart.com: three concurrent roles. Outside work, I build VinaX.</p></div></div></div>
+              <div class="qa"><h3><button type="button" id="qa2b" aria-expanded="false" aria-controls="qa2">Where are you based?<i class="pm" aria-hidden="true"></i></button></h3><div class="qa-a" id="qa2" role="region" aria-labelledby="qa2b"><div><p>Hyderabad, Telangana, India. Both network roles are full-time and on-site.</p></div></div></div>
+              <div class="qa"><h3><button type="button" id="qa3b" aria-expanded="false" aria-controls="qa3">Are you open to job offers?<i class="pm" aria-hidden="true"></i></button></h3><div class="qa-a" id="qa3" role="region" aria-labelledby="qa3b"><div><p>No. I'm not looking for new roles right now, but I'm always happy to talk networking, answer questions about VinaX or hear your feedback.</p></div></div></div>
+            </div>
+            <div class="faq-col">
+              <div class="qa"><h3><button type="button" id="qa4b" aria-expanded="false" aria-controls="qa4">What is VinaX?<i class="pm" aria-hidden="true"></i></button></h3><div class="qa-a" id="qa4" role="region" aria-labelledby="qa4b"><div><p>My independent software line, built outside work hours. VinaX Code is an AI coding assistant that runs in your terminal, VinaX Music is free, ad-free music streaming built for India, and VinaX AI is the chat assistant built into VinaX Music. All of them are live and free to use.</p></div></div></div>
+              <div class="qa"><h3><button type="button" id="qa5b" aria-expanded="false" aria-controls="qa5">How do I install VinaX Code?<i class="pm" aria-hidden="true"></i></button></h3><div class="qa-a" id="qa5" role="region" aria-labelledby="qa5b"><div><p>With one command on macOS, Windows or Linux: <code>npm i -g vinax-code</code>. It needs Node.js 20 or later and starts with <code>vinax</code>.</p></div></div></div>
+              <div class="qa"><h3><button type="button" id="qa6b" aria-expanded="false" aria-controls="qa6">What is the best way to reach you?<i class="pm" aria-hidden="true"></i></button></h3><div class="qa-a" id="qa6" role="region" aria-labelledby="qa6b"><div><p>Email. Write to <a class="ul" href="mailto:sirimillavinay56@gmail.com">sirimillavinay56@gmail.com</a>.</p></div></div></div>
+            </div>
+            </div>
           </div>
         </div>
       </div>
@@ -2256,12 +2561,23 @@
     </div>
   </footer>
 
+  <!-- phones and tablets: section dock (the counterpart of the desktop rail) -->
+  <nav class="mdock" id="mdock" aria-label="Section dock">
+    <a href="#about" aria-label="About"><span class="rn" aria-hidden="true">I</span><span class="nm" aria-hidden="true">About</span></a>
+    <a href="#experience" aria-label="Experience"><span class="rn" aria-hidden="true">II</span><span class="nm" aria-hidden="true">Experience</span></a>
+    <a href="#projects" aria-label="Projects"><span class="rn" aria-hidden="true">III</span><span class="nm" aria-hidden="true">Projects</span></a>
+    <a href="#skills" aria-label="Skills"><span class="rn" aria-hidden="true">IV</span><span class="nm" aria-hidden="true">Skills</span></a>
+    <a href="#education" aria-label="Education"><span class="rn" aria-hidden="true">V</span><span class="nm" aria-hidden="true">Education</span></a>
+    <a href="#contact" aria-label="Contact"><span class="rn" aria-hidden="true">VI</span><span class="nm" aria-hidden="true">Contact</span></a>
+  </nav>
+
   <button id="top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 
   <!-- search / jump-to dialog (opened by the search icon or the "/" key) -->
   <dialog id="find" aria-label="Search sections and links">
     <div class="find-in"><svg aria-hidden="true"><use href="#search-i"/></svg><input id="findInput" type="search" placeholder="Jump to a section or link…" aria-label="Search sections and links" autocomplete="off" /><kbd>Esc</kbd></div>
     <div id="findList"></div>
+    <p class="find-ft" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd>move</span><span><kbd>Enter</kbd>open</span><span><kbd>Esc</kbd>close</span></p>
   </dialog>
   <script>
   (() => {
@@ -2335,6 +2651,28 @@
     $("[data-count-years]").dataset.count = yrs;
     $("#yr").textContent = new Date().getFullYear();
 
+    /* ---- time in each role, counted from its start month, so it stays current on its own ---- */
+    $$("[data-since]").forEach(el => {
+      const [y, m] = el.dataset.since.split("-").map(Number), now = new Date();
+      const n = (now.getFullYear() - y) * 12 + now.getMonth() + 1 - m; if (n < 1) return;
+      const yy = Math.floor(n / 12), mm = n % 12;
+      el.textContent = [yy && `${yy} yr${yy > 1 ? "s" : ""}`, mm && `${mm} mo${mm > 1 ? "s" : ""}`].filter(Boolean).join(" ");
+    });
+
+    /* ---- role terminals: wrap each line so they can print one after another (see .pt-body .tl) ---- */
+    $$(".pt-body").forEach(b => {
+      const lines = b.innerHTML.split("\n");
+      lines.push('<span class="p">$</span> <span class="caret"></span>');
+      b.innerHTML = lines.map((l, i) => `<span class="tl" style="--i:${i}">${l}</span>`).join("\n");
+    });
+
+    /* ---- chapter titles: split into letters so they can rise one by one (see .ch-title .cl) ---- */
+    if (!reduce) $$(".ch-title").forEach(t => { t.innerHTML = [...t.textContent].map((c, i) => `<span class="cl" style="--i:${i}">${c}</span>`).join(""); });
+
+    /* ---- anything scrolled out of view stops its CSS animations (the canvases already pause themselves) ---- */
+    const pio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("paused", !e.isIntersecting)), { rootMargin: "150px 0px" });
+    $$("#home, .stats-sec, .chapter, .sec-body, footer").forEach(el => pio.observe(el));
+
     /* =====================================================================
        REVEALS — headline line-mask, stagger, media wipe, fade-up
        ===================================================================== */
@@ -2352,6 +2690,25 @@
     }
     $$('[data-reveal="lines"]').forEach(splitLines);
     $$('[data-reveal="stagger"]').forEach(el => [...el.children].forEach((c, i) => c.style.setProperty("--i", i)));
+    // tag lists arrive one tag after another (see .tags[data-reveal])
+    $$(".tags").forEach(t => { t.dataset.reveal = "tags"; [...t.children].forEach((li, i) => li.style.setProperty("--i", i)); });
+
+    /* ---- reading light: split the About paragraphs into words; the frame loop brightens them as the paragraph crosses the screen ---- */
+    const readers = [];
+    if (!reduce) $$("#about .about-txt p.body").forEach(p => {
+      const words = [];
+      const walk = node => [...node.childNodes].forEach(n => {
+        if (n.nodeType === 1) return walk(n);
+        if (n.nodeType !== 3) return;
+        const f = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(t => {
+          if (!t) return; if (/^\s+$/.test(t)) return f.append(t);
+          const w = document.createElement("span"); w.className = "w"; w.textContent = t; f.append(w); words.push(w);
+        });
+        n.replaceWith(f);
+      });
+      walk(p); p.classList.add("rw"); readers.push({ p, words, lit: 0 });
+    });
 
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .14, rootMargin: "0px 0px -6% 0px" });
     $$("[data-reveal]").forEach(el => reduce ? el.classList.add("in") : io.observe(el));
@@ -2379,21 +2736,38 @@
     });
 
     /* ---- stats: count up when in view ---- */
+    const odo = el => {
+      const to = +el.dataset.count, suf = el.dataset.suffix || "", txt = to.toLocaleString("en-IN");
+      if (reduce) { el.textContent = txt + suf; return; }
+      let i = 0;
+      const cols = [...txt].map(d => {
+        if (!/\d/.test(d)) return `<span class="odo-c">${d}</span>`;                 // thousands separator: no reel
+        const n = +d; let reel = "";
+        for (let k = 0; k <= 10 + n; k++) reel += `<span>${k % 10}</span>`;
+        return `<span class="odo" style="--i:${i++}"><span class="sz">${d}</span><span class="reel" style="--n:${10 + n};--t:${11 + n}">${reel}</span></span>`;
+      }).join("");
+      el.classList.remove("roll");
+      el.innerHTML = `<span class="sr">${txt}${suf}</span><span aria-hidden="true">${cols}${suf ? `<span class="odo-s">${suf}</span>` : ""}</span>`;
+      requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("roll")));
+    };
     const cio = new IntersectionObserver(es => es.forEach(e => {
-      if (!e.isIntersecting) return; cio.unobserve(e.target);
-      $$("[data-count]", e.target).forEach(el => {
-        const to = +el.dataset.count, suf = el.dataset.suffix || "";
-        if (reduce) { el.textContent = to + suf; return; }
-        const cols = [...String(to)].map((d, i) => {
-          const n = +d; let reel = "";
-          for (let k = 0; k <= 10 + n; k++) reel += `<span>${k % 10}</span>`;
-          return `<span class="odo" style="--i:${i}"><span class="sz">${d}</span><span class="reel" style="--n:${10 + n};--t:${11 + n}">${reel}</span></span>`;
-        }).join("");
-        el.innerHTML = `<span class="sr">${to}${suf}</span><span aria-hidden="true">${cols}${suf ? `<span class="odo-s">${suf}</span>` : ""}</span>`;
-        requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("roll")));
-      });
+      if (!e.isIntersecting) return; cio.unobserve(e.target); e.target.dataset.counted = "1";
+      $$("[data-count]", e.target).forEach(odo);
     }), { threshold: .4 });
-    cio.observe($(".stats"));
+    $$(".stats").forEach(el => cio.observe(el));
+
+    /* ---- VinaX Code: live figures from the public npm registry. Nothing is shown if a request fails. ---- */
+    const getJSON = u => fetch(u).then(r => r.ok ? r.json() : Promise.reject(r.status));
+    getJSON("https://registry.npmjs.org/vinax-code/latest").then(d => {
+      const el = $('[data-npm="version"]'); if (!el || !/^\d+\.\d+\.\d+$/.test(d.version)) return;
+      el.textContent = "v" + d.version; el.hidden = false;
+    }).catch(() => {});
+    getJSON("https://api.npmjs.org/downloads/point/last-week/vinax-code").then(d => {
+      const n = Math.floor(+d.downloads); if (!(n > 0)) return;
+      const chip = $('[data-npm="dl"]'), stat = $("[data-npm-stat]");
+      if (chip) { chip.textContent = n.toLocaleString("en-IN") + " downloads last week"; chip.hidden = false; }
+      if (stat) { const b = $("b", stat); b.dataset.count = n; stat.hidden = false; if (stat.parentElement.dataset.counted) odo(b); }
+    }).catch(() => {});
 
     /* ---- about: terminal typing ---- */
     const termLines = [
@@ -2403,34 +2777,96 @@
       ['<span class="p">$</span> ls ~/vinax', '<span class="k">code/  music/  ai/</span>'],
       ['<span class="p">$</span> cat contact.txt', '<span class="s">sirimillavinay56@gmail.com</span>']
     ];
-    const term = $("#term");
+    const term = $("#term"), termBody = $("#termBody"), termLog = $("#termLog"), termForm = $("#termForm"), termIn = $("#termInput"), termCmds = $("#termCmds");
+    const toEnd = () => { termBody.scrollTop = termBody.scrollHeight; };
     let termDone = false;
     const tio = new IntersectionObserver(es => es.forEach(async e => {
       if (!e.isIntersecting || termDone) return; termDone = true;
       const wait = ms => new Promise(res => setTimeout(res, reduce ? 0 : ms));
       for (const [cmd, res] of termLines) {
-        const ln = document.createElement("div"); ln.className = "ln"; term.appendChild(ln);
+        const ln = document.createElement("div"); ln.className = "ln"; term.appendChild(ln); toEnd();
         const tmp = document.createElement("div"); tmp.innerHTML = cmd;
         const plain = tmp.textContent, prompt = plain.slice(0, 2), body = plain.slice(2);
         for (let k = 0; k <= body.length; k++) { ln.innerHTML = '<span class="p">' + prompt + '</span>' + body.slice(0, k) + '<span class="caret"></span>'; await wait(24); }
         ln.innerHTML = cmd; await wait(200);
-        const o = document.createElement("div"); o.className = "ln"; o.innerHTML = res; o.style.marginBottom = "8px"; term.appendChild(o);
+        const o = document.createElement("div"); o.className = "ln"; o.innerHTML = res; o.style.marginBottom = "8px"; term.appendChild(o); toEnd();
         await wait(300);
       }
-      const end = document.createElement("div"); end.className = "ln"; end.innerHTML = '<span class="p">$</span> <span class="caret"></span>'; term.appendChild(end);
+      termForm.hidden = false; $$("button", termCmds).forEach(b => { b.disabled = false; }); toEnd();   // the prompt is now yours
     }), { threshold: .4 });
-    tio.observe(term);
+    tio.observe(termBody);
+
+    /* ---- about terminal: a small shell. Every answer is taken from this page; nothing is sent anywhere. ---- */
+    const esc = t => t.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+    const SHELL = {
+      help: () => ["commands  " + Object.keys(SHELL).map(c => `<span class="k">${c}</span>`).join("  ")],
+      whoami: () => ['Sirimilla Vinay <span class="k">(also written Vinay Sirimilla)</span>', "Network Administrator · Hyderabad, Telangana, India", 'speaks <span class="s">Telugu, Hindi, English</span>'],
+      roles: () => ['01 <span class="s">Network Administrator</span>    <span class="k">SportsMart.com</span>  Jul 2025 — now', '02 <span class="s">Network Administrator</span>    <span class="k">Jobways.com</span>     Sep 2024 — now', '03 <span class="s">Product Listing Manager</span>  <span class="k">SportsMart.com</span>  Jul 2025 — now'],
+      skills: () => $$("#skills .row").map(r => `<span class="k">${esc($("h3", r).textContent.trim())}</span>  ${esc($$(".tags li", r).slice(0, 4).map(l => l.textContent.trim()).join(", "))}`),
+      projects: () => ['<span class="s">VinaX Code</span>   AI coding assistant for the terminal · <span class="k">npm i -g vinax-code</span>', '<span class="s">VinaX Music</span>  free, ad-free music streaming · <a href="https://www.vinaxmusic.online/" target="_blank" rel="noopener">vinaxmusic.online</a>', '<span class="s">VinaX AI</span>     the chat assistant built into VinaX Music'],
+      education: () => ['2024  <span class="s">National Trade Certificate, COPA</span> · Govt. ITI, Mahabubabad', '2023  <span class="s">SSC, Class X</span> · TSTWR School (Boys), Maripeda'],
+      contact: () => ['<a href="mailto:sirimillavinay56@gmail.com">sirimillavinay56@gmail.com</a>', '<span class="k">not looking for new roles · happy to talk networking and VinaX</span>'],
+      clear: () => { termLog.textContent = ""; term.hidden = true; return []; }
+    };
+    function run(raw) {
+      const typed = raw.trim().slice(0, 60), cmd = typed.toLowerCase().split(/\s+/)[0];
+      if (!cmd) return;
+      const out = SHELL.hasOwnProperty(cmd) ? SHELL[cmd]() : [`command not found: ${esc(typed)} · try <span class="k">help</span>`];
+      if (cmd !== "clear") {
+        const add = (html, i) => { const d = document.createElement("div"); d.className = "ln"; d.style.setProperty("--i", i); d.innerHTML = html; termLog.append(d); return d; };
+        add(`<span class="p">$</span> ${esc(typed)}`, 0);
+        out.forEach((l, i) => add(l, i + 1));
+        if (termLog.lastChild) termLog.lastChild.style.marginBottom = "8px";
+        while (termLog.children.length > 60) termLog.firstChild.remove();
+      }
+      toEnd();
+    }
+    const hist = []; let hi = 0;
+    termForm.addEventListener("submit", e => { e.preventDefault(); const v = termIn.value; if (v.trim()) { hist.push(v); hi = hist.length; } run(v); termIn.value = ""; });
+    termIn.addEventListener("keydown", e => {
+      if (e.key !== "ArrowUp" && e.key !== "ArrowDown" || !hist.length) return;
+      e.preventDefault(); hi = clamp(hi + (e.key === "ArrowUp" ? -1 : 1), 0, hist.length); termIn.value = hist[hi] || "";
+    });
+    termBody.addEventListener("click", e => { if (!termForm.hidden && !e.target.closest("a") && !String(getSelection())) termIn.focus({ preventScroll: true }); });
+    Object.keys(SHELL).forEach(c => { const b = document.createElement("button"); b.type = "button"; b.textContent = c; b.disabled = true; b.addEventListener("click", () => run(c)); termCmds.append(b); });
+
+    /* ---- contact: questions open and close; local time in Hyderabad; save the contact card; share the page ---- */
+    $$(".qa button").forEach(b => b.addEventListener("click", () => { const q = b.closest(".qa"), open = !q.classList.contains("open"); q.classList.toggle("open", open); b.setAttribute("aria-expanded", open); }));
+    const cTime = $("#cTime");
+    if (cTime) {
+      const fmt = new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hour12: false });
+      const showTime = () => { cTime.textContent = fmt.format(new Date()) + " IST"; };
+      showTime(); setInterval(showTime, 20000);
+    }
+    const site = ($('link[rel="canonical"]') || {}).href || location.href;
+    $("#vcardBtn").addEventListener("click", () => {
+      const card = ["BEGIN:VCARD", "VERSION:3.0", "N:Sirimilla;Vinay;;;", "FN:Sirimilla Vinay", "TITLE:Network Administrator", "EMAIL;TYPE=INTERNET:sirimillavinay56@gmail.com", "URL:" + site,
+        "ADR;TYPE=WORK:;;;Hyderabad;Telangana;;India", "NOTE:Network Administrator at SportsMart.com and Jobways.com\\; Product Listing Manager at SportsMart.com. Builder of VinaX.", "END:VCARD"].join("\r\n");
+      const a = document.createElement("a"), url = URL.createObjectURL(new Blob([card], { type: "text/vcard" }));
+      a.href = url; a.download = "Sirimilla-Vinay.vcf"; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+    });
+    $("#shareBtn").addEventListener("click", async e => {
+      const lb = $("span", e.currentTarget);
+      try {
+        if (navigator.share) await navigator.share({ title: "Sirimilla Vinay", url: site });
+        else { await navigator.clipboard.writeText(site); lb.textContent = "Link copied"; setTimeout(() => { lb.textContent = "Share this page"; }, 1800); }
+      } catch (err) { /* share sheet closed, or clipboard not allowed */ }
+    });
 
     /* ---- copy-to-clipboard ---- */
     $$("[data-copy]").forEach(btn => btn.addEventListener("click", async () => {
       const label = $("span", btn);
       try { await navigator.clipboard.writeText(btn.dataset.copy); label.textContent = "Copied"; btn.classList.add("ok"); }
-      catch (e) { label.textContent = "Press ⌘C"; }
+      catch (e) { label.textContent = /Mac|iP(hone|ad|od)/.test(navigator.platform || "") ? "Press ⌘C" : "Press Ctrl+C"; }
       setTimeout(() => { label.textContent = "Copy"; btn.classList.remove("ok"); }, 1800);
     }));
 
-    /* ---- skills marquee: duplicate for a seamless loop ---- */
-    $$(".track").forEach(t => { t.innerHTML += t.innerHTML; });
+    /* ---- skills marquee: repeat each row until it is wider than the screen, then double it, so the -50% loop is seamless at any width ---- */
+    $$(".track").forEach(t => {
+      const one = t.innerHTML, w = t.scrollWidth || 1, reps = Math.max(1, Math.ceil(Math.max(innerWidth, screen.width || 0) * 1.05 / w));
+      t.innerHTML = one.repeat(reps * 2);
+      t.style.animationDuration = Math.round(w * reps / (+t.dataset.speed || 62)) + "s";   // px per second, whatever the row's length
+    });
 
     /* =====================================================================
        HEADER — sections dropdown + search/jump dialog
@@ -2451,7 +2887,11 @@
       { label: "Email sirimillavinay56@gmail.com", href: "mailto:sirimillavinay56@gmail.com", sub: "Contact" },
       { label: "GitHub", href: "https://github.com/Vinay1812007", sub: "Social", ext: true },
       { label: "LinkedIn", href: "https://www.linkedin.com/in/sirimillavinay", sub: "Social", ext: true },
-      { label: "YouTube · ALL IN ONE WITH VINAY", href: "https://www.youtube.com/@ALLINONEWITHVINAY", sub: "Social", ext: true }
+      { label: "YouTube · ALL IN ONE WITH VINAY", href: "https://www.youtube.com/@ALLINONEWITHVINAY", sub: "Social", ext: true },
+      { label: "Instagram", href: "https://www.instagram.com/sirimilla_vinay", sub: "Social", ext: true },
+      { label: "Facebook", href: "https://www.facebook.com/vinay.sirimilla.10", sub: "Social", ext: true },
+      { label: "X", href: "https://x.com/VINaYKINg1870", sub: "Social", ext: true },
+      { label: "npm profile", href: "https://www.npmjs.com/~sirimillavinay", sub: "Social", ext: true }
     ];
     const none = document.createElement("p"); none.className = "none"; none.textContent = "No matches.";
     const jumpEls = jumps.map(j => {
@@ -2462,11 +2902,18 @@
       fList.append(a); return a;
     });
     fList.append(none);
-    const filter = q => { q = q.trim().toLowerCase(); let n = 0; jumpEls.forEach(a => { const hit = !q || a.textContent.toLowerCase().includes(q); a.hidden = !hit; n += hit; }); none.hidden = n > 0; };
+    let selI = 0;
+    const shown = () => jumpEls.filter(a => !a.hidden);
+    const select = i => { const v = shown(); jumpEls.forEach(a => a.classList.remove("sel")); if (!v.length) return; selI = (i + v.length) % v.length; v[selI].classList.add("sel"); v[selI].scrollIntoView({ block: "nearest" }); };
+    jumpEls.forEach(a => a.addEventListener("pointermove", () => { if (!a.classList.contains("sel")) select(shown().indexOf(a)); }));
+    const filter = q => { q = q.trim().toLowerCase(); let n = 0; jumpEls.forEach(a => { const hit = !q || a.textContent.toLowerCase().includes(q); a.hidden = !hit; n += hit; }); none.hidden = n > 0; select(0); };
     const openFind = () => { setMenu(false); fInput.value = ""; filter(""); find.showModal(); fInput.focus(); };
     $("#findBtn").addEventListener("click", openFind);
     fInput.addEventListener("input", () => filter(fInput.value));
-    fInput.addEventListener("keydown", e => { if (e.key === "Enter") { const a = jumpEls.find(x => !x.hidden); if (a) { e.preventDefault(); a.click(); } } });
+    fInput.addEventListener("keydown", e => {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); select(selI + (e.key === "ArrowDown" ? 1 : -1)); }
+      else if (e.key === "Enter") { const a = shown()[selI]; if (a) { e.preventDefault(); a.click(); } }
+    });
     find.addEventListener("click", e => { if (e.target === find) find.close(); });
     addEventListener("keydown", e => {
       if (e.key === "Escape" && secMenu.classList.contains("open")) { setMenu(false); secBtn.focus(); }
@@ -2534,14 +2981,22 @@
       if (reduce) return false;
       const vh = innerHeight; let more = false;
       // read every rect first, then write (no layout thrash)
-      const rs = depthEls.map(d => d.el.getBoundingClientRect()), ts = tiles.map(T => T.t.getBoundingClientRect());
+      const rs = depthEls.map(d => d.el.getBoundingClientRect()), ts = tiles.map(T => T.t.getBoundingClientRect()), ws = readers.map(r => r.p.getBoundingClientRect());
+      // reading light: words switch on between the paragraph entering at 90% of the screen and sitting in its upper half
+      readers.forEach((r, i) => {
+        const b = ws[i]; if (b.bottom < -vh || b.top > vh * 2) return;
+        const n = Math.round(clamp((vh * .9 - (b.top + sm.lag)) / (b.height + vh * .34)) * r.words.length);
+        if (n > r.lit) for (let j = r.lit; j < n; j++) r.words[j].classList.add("on");
+        else for (let j = n; j < r.lit; j++) r.words[j].classList.remove("on");
+        r.lit = n;
+      });
       depthEls.forEach((d, i) => {
         const r = rs[i]; if (r.bottom < -200 || r.top > vh + 200) return;
-        const e = easeOut(clamp((vh - r.top) / (vh * d.span))), q = 1 - e, c = clamp(((r.top + r.height / 2) - vh / 2) / vh, -1, 1);
+        const e = easeOut(clamp((vh - (r.top + sm.lag)) / (vh * d.span))), q = 1 - e;
         let tf = "", op = 1;
         if (d.kind === "rise") { tf = `perspective(1400px) translate3d(0,${(q * 90).toFixed(1)}px,${(-q * 120).toFixed(1)}px) rotateX(${(q * 38).toFixed(2)}deg)`; op = .15 + .85 * e; }
         else if (d.kind === "door") { const s = d.flip ? -1 : 1; tf = `perspective(1600px) translate3d(${(-s * q * 60).toFixed(1)}px,0,${(-q * 180).toFixed(1)}px) rotateY(${(s * q * 32).toFixed(2)}deg)`; op = .2 + .8 * e; }
-        else if (d.kind === "flap") { tf = `perspective(1000px) rotateX(${(-q * 88).toFixed(2)}deg)`; op = Math.pow(e, .6); }
+        else if (d.kind === "flap") { tf = `perspective(1000px) rotateX(${(-q * 72).toFixed(2)}deg)`; op = Math.pow(e, .6); }
         else if (d.kind === "deep") { tf = `perspective(1200px) translate3d(0,${(q * 50).toFixed(1)}px,${(-q * 460).toFixed(1)}px) rotateX(${(q * 24).toFixed(2)}deg)`; op = e; }
         const key = tf + op.toFixed(3);
         if (key !== d.last) { d.el.style.transform = tf; d.el.style.opacity = op.toFixed(3); d.last = key; }
@@ -2550,7 +3005,7 @@
         const r = ts[i]; if (r.bottom < -100 || r.top > vh + 100) return;
         T.x += (T.hx - T.x) * .12; T.y += (T.hy - T.y) * .12; T.lift += (T.hl - T.lift) * .12;
         if (Math.abs(T.hx - T.x) + Math.abs(T.hy - T.y) + Math.abs(T.hl - T.lift) > .002) more = true;
-        const c = clamp(((r.top + r.height / 2) - vh / 2) / vh, -1, 1);
+        const c = clamp(((r.top + sm.lag + r.height / 2) - vh / 2) / vh, -1, 1);
         const sx = T.sec === "about" ? c * 7 : 0, sy = T.sec === "about" ? -c * 16 : 0;          // About: swings as it passes
         T.t.style.transform = `perspective(1300px) rotateX(${(sx - T.y * T.str).toFixed(2)}deg) rotateY(${(sy + T.x * T.str).toFixed(2)}deg) translate3d(0,${(-T.lift * 8).toFixed(1)}px,${(T.lift * 30).toFixed(1)}px)`;
       });
@@ -2707,7 +3162,7 @@
         // edges
         E.forEach(([i, j]) => {
           const a = N[i], b = N[j], al = Math.min(a.a, b.a) * (a.hub && b.hub ? .55 : .22) * (1.1 - (a.v[2] + 1.5) / 3.5);
-          if (al <= .01) return;
+          if (al <= .01 || a.v[3] <= 0 || b.v[3] <= 0) return;
           g.strokeStyle = rgba(a.hub && b.hub ? GOLD : INK, clamp(al)); g.beginPath(); g.moveTo(a.v[0], a.v[1]); g.lineTo(b.v[0], b.v[1]); g.stroke();
         });
         // packets — a random walk over the graph
@@ -2715,7 +3170,7 @@
           p.u += p.sp * dt;
           if (p.u >= 1) { const end = E[p.e][p.dir ? 1 : 0], next = E.map((e, k) => k).filter(k => E[k][0] === end || E[k][1] === end); p.e = next[(Math.random() * next.length) | 0]; p.dir = E[p.e][0] === end; p.u = 0; }
           const [i, j] = E[p.e], a = N[p.dir ? i : j], b = N[p.dir ? j : i], al = Math.min(a.a, b.a);
-          if (al <= .02) return;
+          if (al <= .02 || a.v[3] <= 0 || b.v[3] <= 0) return;
           for (let k = 0; k < 4; k++) {
             const u = clamp(p.u - k * .04), x = lerp(a.v[0], b.v[0], u), y = lerp(a.v[1], b.v[1], u), sz = (3.2 - k * .6) * s.dpr * lerp(a.v[3], b.v[3], u);
             g.fillStyle = rgba(k ? GOLD : "255,246,220", al * (1 - k * .22)); g.fillRect(x - sz / 2, y - sz / 2, sz, sz);
@@ -2723,7 +3178,7 @@
         });
         // nodes, back to front
         [...N].sort((a, b) => b.v[2] - a.v[2]).forEach(n => {
-          if (n.a <= .01) return;
+          if (n.a <= .01 || n.v[3] <= 0) return;                                      // faded out, or behind the camera
           const k = n.v[3], depth = clamp(1.15 - (n.v[2] + 1.3) / 3);
           if (n.hub) {
             const r = (n.hub === 2 ? 9 : 7) * k * s.dpr, pulse = (t * .0006 + n.dl) % 1;
@@ -2731,8 +3186,10 @@
             g.fillStyle = rgba(n.c || GOLD, n.a * .18); g.beginPath(); g.arc(n.v[0], n.v[1], r * 2, 0, TAU); g.fill();
             g.fillStyle = rgba(n.hub === 2 ? INK : n.c, n.a); g.beginPath(); g.arc(n.v[0], n.v[1], r * .55, 0, TAU); g.fill();
             if (n.label) {
-              g.font = `500 ${Math.round(11 * s.dpr * clamp(k, .8, 1.2))}px "JetBrains Mono", monospace`; g.fillStyle = rgba(INK, n.a * depth * .9);
-              g.fillText(n.label.toUpperCase(), n.v[0] + r * 1.8, n.v[1] - r * 1.4);
+              g.font = `500 ${Math.round(11.5 * s.dpr * clamp(k, .85, 1.2))}px "JetBrains Mono", monospace`; g.fillStyle = rgba(INK, n.a * depth * .9);
+              const txt = n.label.toUpperCase(), tw = g.measureText(txt).width, pad = 10 * s.dpr;
+              if (s.w < 700) g.fillText(txt, clamp(n.v[0] - tw / 2, pad, s.W - tw - pad), n.v[1] - r * 2.6);
+              else g.fillText(txt, Math.min(n.v[0] + r * 1.8, s.W - tw - pad), n.v[1] - r * 1.4);
             }
           } else {
             const sz = 3 * k * s.dpr; g.fillStyle = rgba(n.c, n.a * depth); g.fillRect(n.v[0] - sz / 2, n.v[1] - sz / 2, sz, sz);
@@ -2833,8 +3290,8 @@
         s.motes = Array.from({ length: small() ? 60 : 130 }, () => ({ a: rnd(0, TAU), r: rnd(.2, 1.1), y: rnd(-1.3, 1.3), sp: rnd(.08, .22) }));
       },
       draw(s, g, t, A, D, dt) {
-        camera(s.yaw + t * .0004, .1 + s.my * .25, s.cx, s.cy - s.R * .04, s.R * .9, 3.2);
-        const n = s.n, H = .92, rad = .48 * (1 + D * 2.2), zip = A * 1.15;
+        camera(s.yaw + t * .0004, .1 + s.my * .25, s.cx, s.cy, s.R * .9, 3.2);
+        const n = s.n, H = s.w > 900 ? .76 : .84, rad = .48 * (1 + D * 2.2), zip = A * 1.15;
         const at = (u, side) => { const a = u * s.turns * TAU + side * Math.PI, y = H - u * 2 * H; return [Math.cos(a) * rad, y - D * .8 * u, Math.sin(a) * rad]; };
         g.lineWidth = 1.2 * s.dpr;
         // rungs
@@ -2922,7 +3379,7 @@
 
     const chapters = $$(".chapter").map(el => {
       const ch = { el, pin: $(".ch-pin", el), cv: $(".ch-cv", el), title: $(".ch-title", el), scene: SCENES[el.dataset.shape], ready: false,
-        w: 0, h: 0, dpr: 1, yaw: 0, spin: 0, mx: 0, my: 0, lt: 0 };
+        w: 0, h: 0, th: 0, dpr: 1, yaw: 0, spin: 0, mx: 0, my: 0, lt: 0, alloc: false, on: false };
       ch.ctx = ch.cv.getContext("2d");
       Promise.resolve(ch.scene.init(ch)).then(() => { ch.ready = true; sizeChapter(ch); kick(); });
       // drag to spin (horizontal only, so vertical swipes still scroll on touch)
@@ -2940,19 +3397,36 @@
       }
       return ch;
     });
+    /* Scene sharpness: draw at the screen's own pixel ratio up to 2x (within a pixel budget, so a huge window
+       stays fast), and step the resolution down once if frames keep running long. Only the chapter near the
+       viewport holds a canvas; the others are released, so six scenes cost the memory of one or two. */
+    const PIX_CAP = 9e6;
+    let quality = 1, slow = 0;
     function sizeChapter(ch) {
-      ch.dpr = Math.min(devicePixelRatio || 1, 1.5); ch.w = ch.pin.clientWidth; ch.h = ch.pin.clientHeight;
-      ch.cv.width = Math.round(ch.w * ch.dpr); ch.cv.height = Math.round(ch.h * ch.dpr);
-      ch.W = ch.cv.width; ch.H = ch.cv.height;
+      ch.w = ch.pin.clientWidth; ch.h = ch.pin.clientHeight; ch.th = ch.title.offsetHeight;
+      ch.dpr = Math.max(.75, Math.min(devicePixelRatio || 1, 2, Math.sqrt(PIX_CAP / Math.max(1, ch.w * ch.h))) * quality);
+      ch.W = Math.round(ch.w * ch.dpr); ch.H = Math.round(ch.h * ch.dpr);
+      if (ch.alloc) { ch.cv.width = ch.W; ch.cv.height = ch.H; }
       const wide = ch.w > 900;
-      ch.cx = ch.W * (wide ? .64 : .5); ch.cy = ch.H * (wide ? .47 : .4); ch.R = Math.min(ch.W, ch.H) * (wide ? .36 : .34);
+      ch.cx = ch.W * (wide ? .64 : .5); ch.cy = ch.H * (wide ? .47 : .44); ch.R = Math.min(ch.W, ch.H) * (wide ? .36 : .33);
     }
     function drawChapter(ch, time) {
       const r = ch.el.getBoundingClientRect(), vh = innerHeight;
-      if (r.bottom <= 0 || r.top >= vh || !ch.ready) { ch.lt = 0; return false; }   // off-screen: paused
-      const p = reduce ? .5 : clamp((vh - r.top) / (r.height + vh));               // 0 entering → 1 leaving
+      if (r.bottom <= 0 || r.top >= vh || !ch.ready) {                             // off-screen: paused
+        ch.lt = 0;
+        if (ch.on) { ch.on = false; ch.el.classList.remove("on"); }
+        if (ch.alloc && (r.bottom < -vh * 1.5 || r.top > vh * 2.5)) { ch.alloc = false; ch.cv.width = ch.cv.height = 0; }   // far away: give the memory back
+        return false;
+      }
+      if (!ch.alloc) { ch.alloc = true; ch.cv.width = ch.W; ch.cv.height = ch.H; }
+      const on = r.top + ch.h - ch.th * .45 < vh;                                  // the title's middle has entered the screen
+      if (on !== ch.on) { ch.on = on; ch.el.classList.toggle("on", on); }
+      const p = reduce ? .5 : clamp((vh - (r.top + sm.lag)) / (r.height + vh));    // 0 entering → 1 leaving, on the eased scroll position
       const A = smooth(.06, .4, p), D = reduce ? 0 : smooth(.72, .98, p);
-      const dt = ch.lt ? Math.min(.05, (time - ch.lt) / 1000) : .016; ch.lt = time;
+      const raw = ch.lt ? time - ch.lt : 16;
+      const dt = Math.min(.05, raw / 1000); ch.lt = time;
+      if (raw > 26 && raw < 250) { if (++slow > 45 && quality > .6) { slow = 0; quality = Math.max(.6, quality * .8); chapters.forEach(sizeChapter); } }
+      else if (slow > 0) slow -= .5;
       const t = reduce ? 0 : time;
       if (!reduce) {
         ch.title.style.transform = `translate3d(${((.5 - p) * ch.w * (ch.w < 700 ? .05 : .2)).toFixed(1)}px,0,0)`;
@@ -2962,7 +3436,7 @@
       const g = ch.ctx; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
       g.clearRect(0, 0, ch.W, ch.H);
       g.globalCompositeOperation = "lighter";
-      ch.scene.draw(ch, g, t, A, D, dt);
+      try { ch.scene.draw(ch, g, t, A, D, dt); } catch (err) { /* skip this frame; the loop carries on */ }
       g.globalCompositeOperation = "source-over"; g.globalAlpha = 1;
       return true;
     }
@@ -2971,10 +3445,24 @@
        ONE rAF LOOP — header theme, progress, active section, hero parallax,
        index → rail docking, chapter particles. Idles when nothing moves.
        ===================================================================== */
-    const hdr = $("#hdr"), prog = $("#progress"), topBtn = $("#top"), rail = $("#rail");
+    const hdr = $("#hdr"), prog = $("#progress"), topBtn = $("#top"), rail = $("#rail"), mdock = $("#mdock");
     const railA = $$("a", rail), slots = $$(".h-index a"), frame = $(".frame");
-    const darkZones = $$("[data-theme='dark'], .paper"), secs = $$("main > section[id]");
-    const navAs = $$("#secMenu a[href^='#'], #rail a, .f-index a[href^='#']");
+    const secs = $$("main > section[id]");
+    const navAs = $$("#secMenu a[href^='#'], #rail a, #mdock a, .f-index a[href^='#']");
+    /* Scroll-linked motion does not read the scroll position directly: it follows sm.y, which eases toward it.
+       A mouse wheel moves the page in steps; this turns those steps into one continuous movement.
+       sm.lag is the distance still to catch up. Other scripts can join the loop through window.__svHooks. */
+    const sm = { y: scrollY, lag: 0, t: 0 }, hooks = (window.__svHooks = []);
+    // the Sections button names the chapter in view (wider screens; phones have the dock for that)
+    const secCur = $(".sec-cur", secBtn), curRn = $(".rn", secCur), curNm = $(".nm", secCur);
+    const NAMES = Object.fromEntries($$("a", secMenu).map(a => [a.hash.slice(1), [$(".rn", a).textContent, a.textContent.replace(/^[IVX]+/, "").trim()]]));
+    function setCur(id) {
+      const hit = NAMES[id], show = hit && innerWidth > 600, nm = show ? hit[1] : "Sections";
+      secBtn.setAttribute("aria-label", hit ? "Sections menu, now reading " + hit[1] : "Sections menu");
+      if (curNm.textContent === nm) return;
+      curRn.textContent = show ? hit[0] : ""; curNm.textContent = nm;
+      if (!reduce) { secCur.classList.remove("swap"); void secCur.offsetWidth; secCur.classList.add("swap"); }
+    }
     const layers = $$(".hero [data-depth]");
     const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
     let dockOn = false, slotPos = [], cur = null;
@@ -2989,24 +3477,25 @@
       slotPos = slots.map(a => { const b = a.getBoundingClientRect(); return { x: b.left, y: b.top + scrollY }; });
       frame.style.transform = prev;
     }
-    const isDarkAt = y => darkZones.some(z => { const b = z.getBoundingClientRect(); return b.top <= y && b.bottom > y; });
-
     function scrollFx() {
       const y = scrollY, vh = innerHeight, h = document.documentElement.scrollHeight - vh;
-      prog.style.transform = `scaleX(${h > 0 ? (y / h).toFixed(4) : 0})`;
-      hdr.classList.toggle("scrolled", y > 40);
-      hdr.classList.toggle("on-dark", isDarkAt(32));
-      rail.classList.toggle("on-dark", isDarkAt(vh / 2));
-      topBtn.classList.toggle("show", y > vh);
       let c = "";
       secs.forEach(s => { if (s.getBoundingClientRect().top < vh * .45) c = s.id; });
-      if (c !== cur) { cur = c; navAs.forEach(a => a.classList.toggle("active", a.hash === "#" + c)); }
+      // every surface on the page is dark, so the header and rail keep their dark styling (no per-frame probing)
+      prog.style.transform = `scaleX(${h > 0 ? clamp(sm.y / h).toFixed(4) : 0})`;
+      hdr.classList.toggle("scrolled", y > 40);
+      topBtn.classList.toggle("show", y > vh && y < h - 140);                     // steps aside for the footer's own "Back to top"
+      mdock.classList.toggle("show", y > vh * .55);
+      if (c !== cur) {
+        cur = c; setCur(c);
+        navAs.forEach(a => { const on = a.hash === "#" + c; a.classList.toggle("active", on); if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+      }
     }
     // effect: hero mouse + scroll parallax (each layer moves by its own depth)
     function heroFx() {
       if (scrollY > innerHeight * 1.3) return false;
       mouse.sx += (mouse.x - mouse.sx) * .08; mouse.sy += (mouse.y - mouse.sy) * .08;
-      const small = innerWidth < 900, y = reduce ? 0 : scrollY;
+      const small = innerWidth < 900, y = reduce ? 0 : sm.y;
       layers.forEach(l => {
         const d = +l.dataset.depth, s = +(l.dataset.sy || 0) * (small ? .5 : 1);
         const mx = small ? 0 : mouse.sx * d * 60, my = small ? 0 : mouse.sy * d * 40;
@@ -3033,14 +3522,25 @@
     function kick() { if (!queued) { queued = true; requestAnimationFrame(tick); } }
     function tick(t) {
       queued = false;
+      const dt = sm.t ? Math.min(.05, (t - sm.t) / 1000) : .016, vh = innerHeight;
+      if (reduce) sm.y = scrollY;
+      else {
+        sm.y = clamp(sm.y, scrollY - vh * 1.2, scrollY + vh * 1.2);               // a long jump never leaves more than a screen to catch up
+        sm.y += (scrollY - sm.y) * (1 - Math.exp(-dt / .085));
+        if (Math.abs(scrollY - sm.y) < .4) sm.y = scrollY;
+      }
+      sm.lag = scrollY - sm.y;
       scrollFx(); dock();
       let more = heroFx();
       if (bodyFx()) more = true;
       chapters.forEach(ch => { if (drawChapter(ch, t)) more = true; });
+      hooks.forEach(h => h(sm.y, sm.lag));
+      if (sm.lag) more = true;
+      sm.t = more ? t : 0;
       if (more && !reduce) kick();
     }
     addEventListener("scroll", kick, { passive: true });
-    addEventListener("resize", () => { chapters.forEach(sizeChapter); measureSlots(); kick(); });
+    addEventListener("resize", () => { chapters.forEach(sizeChapter); measureSlots(); setCur(cur); kick(); });
     measureSlots(); chapters.forEach(sizeChapter);
     if (document.fonts) document.fonts.ready.then(() => { measureSlots(); kick(); });
     addEventListener("load", () => { measureSlots(); kick(); });
@@ -3091,6 +3591,7 @@
     }), { threshold: .6 });
     $$(".eyebrow").forEach(el => { const n = lastText(el); if (n && n.textContent.trim().length <= 40) sio.observe(el); });
     if (fine) $$(".idx-a .lb, .sec-menu a").forEach(el => el.addEventListener("pointerenter", () => scramble(el, 420)));
+    if (fine) $$(".mail-row .addr").forEach(el => el.addEventListener("pointerenter", () => scramble(el, 520)));
 
     if (fine && CSS.registerProperty) {
       $$(".paper :is(.stats, .facts, .ann, .row, .mail-row, .soc)").forEach(el => {
@@ -3111,16 +3612,16 @@
       });
     }
 
-    const marquee = document.querySelector(".marquee"), track = marquee && marquee.querySelector(".track");
-    const anim = track && track.getAnimations && track.getAnimations()[0];
-    if (anim) {
+    const anims = $$(".track").map(t => t.getAnimations && t.getAnimations()[0]).filter(Boolean);
+    if (anims.length) {
       let lastY = scrollY, vel = 0, rate = 1, live = false;
+      const setRate = v => anims.forEach(a => { a.playbackRate = v; });
       const loop = () => {
         vel *= .9;
         rate += (1 + vel * 1.2 - rate) * .12;
-        anim.playbackRate = rate;
+        setRate(rate);
         if (Math.abs(vel) > .01 || Math.abs(rate - 1) > .01) requestAnimationFrame(loop);
-        else { anim.playbackRate = 1; live = false; }
+        else { setRate(1); live = false; }
       };
       addEventListener("scroll", () => {
         const d = scrollY - lastY; lastY = scrollY;
@@ -3155,17 +3656,22 @@
         addEventListener("resize", measure);
         const hero = document.querySelector("#home"), R = 150;
         const reset = c => { delete c.dataset.m; c.style.removeProperty("--mx"); c.style.removeProperty("--my"); c.style.removeProperty("--mr"); };
-        hero.addEventListener("pointermove", e => {
-          for (const c of letters) {
-            const r = c.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), d = Math.hypot(dx, dy);
+        // once per frame: read every letter's box first, then write (one layout pass instead of one per letter)
+        let px = 0, py = 0, pulling = false;
+        const pull = () => {
+          pulling = false;
+          const boxes = letters.map(c => c.getBoundingClientRect());
+          letters.forEach((c, i) => {
+            const r = boxes[i], dx = px - (r.left + r.width / 2), dy = py - (r.top + r.height / 2), d = Math.hypot(dx, dy);
             if (d < R) {
               const f = 1 - d / R; c.dataset.m = "1";
               c.style.setProperty("--mx", (dx * f * .16).toFixed(1) + "px");
               c.style.setProperty("--my", (dy * f * .16).toFixed(1) + "px");
               c.style.setProperty("--mr", (dx / R * f * 9).toFixed(1) + "deg");
             } else if (c.dataset.m) reset(c);
-          }
-        }, { passive: true });
+          });
+        };
+        hero.addEventListener("pointermove", e => { px = e.clientX; py = e.clientY; if (!pulling) { pulling = true; requestAnimationFrame(pull); } }, { passive: true });
         hero.addEventListener("pointerleave", () => letters.forEach(reset));
       };
       if (document.documentElement.classList.contains("intro")) addEventListener("intro:done", () => setTimeout(split, 400), { once: true });
@@ -3185,7 +3691,7 @@
     document.querySelectorAll(".chapter").forEach(c => wio.observe(c));
 
     const xw = document.querySelector("#experience .sec-body .wrap"), anns = [...document.querySelectorAll("#experience .ann")];
-    let xpLine = null, xpDots = [];
+    let xpLine = null, xpDots = [], dotTops = [];
     if (xw && anns.length > 1) {
       xpLine = el("div", "xp-line", "<i></i>");
       xpDots = anns.map(() => { const d = el("span", "xp-dot"); xpLine.append(d); return d; });
@@ -3193,7 +3699,8 @@
       const place = () => {
         const t = anns[0].offsetTop + 44, b = anns[anns.length - 1].offsetTop + 44;
         xpLine.style.top = t + "px"; xpLine.style.height = (b - t) + "px";
-        xpDots.forEach((d, i) => d.style.top = (anns[i].offsetTop + 44 - t - 5) + "px");
+        dotTops = anns.map(a => a.offsetTop + 44 - t - 5);
+        xpDots.forEach((d, i) => d.style.top = dotTops[i] + "px");
       };
       place(); new ResizeObserver(place).observe(xw);
     }
@@ -3201,9 +3708,9 @@
     const lf = document.querySelector(".l-fig"), lb = document.querySelector(".l-bg"), lo = document.querySelector(".l-obj"), fr = document.querySelector("#home .frame");
     const hdr = document.querySelector("#hdr"), menu = document.querySelector("#secMenu");
     let lastY = scrollY, sq = false;
-    function onScroll() {
-      sq = false;
-      const y = scrollY, vh = innerHeight;
+    // hero zoom-out and the experience timeline ride the main frame loop: y is its eased scroll position, lag the distance still to catch up
+    const glide = (y, lag) => {
+      const vh = innerHeight;
       if (lf && innerWidth >= 900 && y < vh * 1.5) {
         const p = clamp01(y / (vh * .9));
         lf.style.scale = (1 - .14 * p).toFixed(4); lf.style.opacity = (1 - .7 * p).toFixed(3);
@@ -3211,10 +3718,18 @@
         fr.style.scale = (1 - .05 * p).toFixed(4); fr.style.opacity = (1 - .85 * p).toFixed(3);
       }
       if (xpLine) {
-        const r = xpLine.getBoundingClientRect(), mid = vh * .55;
-        xpLine.style.setProperty("--p", clamp01((mid - r.top) / Math.max(1, r.height)).toFixed(4));
-        xpDots.forEach(d => d.classList.toggle("on", mid >= r.top + d.offsetTop + 5));
+        const r = xpLine.getBoundingClientRect(), top = r.top + lag, mid = vh * .55;
+        if (r.bottom > -vh && r.top < vh * 2) {
+          xpLine.style.setProperty("--p", clamp01((mid - top) / Math.max(1, r.height)).toFixed(4));
+          xpDots.forEach((d, i) => d.classList.toggle("on", mid >= top + dotTops[i] + 5));
+        }
       }
+    };
+    (window.__svHooks || []).push(glide);
+    glide(scrollY, 0);
+    function onScroll() {
+      sq = false;
+      const y = scrollY;
       const dy = y - lastY; lastY = y;
       if (hdr) {
         const keep = y < 300 || menu?.classList.contains("open") || hdr.contains(document.activeElement);
@@ -3257,6 +3772,15 @@
       t.textContent = "Copied ✓"; t.style.left = (r.left + r.width / 2) + "px"; t.style.top = (r.top - 34) + "px";
       document.body.append(t);
       t.addEventListener("animationend", () => t.remove(), { once: true });
+      // a burst of sparks from the button
+      const sp = el("span", "spark"), N = 14;
+      sp.style.translate = `${(r.left + r.width / 2).toFixed(0)}px ${(r.top + r.height / 2).toFixed(0)}px`;
+      for (let i = 0; i < N; i++) {
+        const a = i / N * 6.2832 + Math.random() * .5, d = 34 + Math.random() * 46, s = document.createElement("i");
+        s.style.setProperty("--dx", (Math.cos(a) * d).toFixed(0) + "px"); s.style.setProperty("--dy", (Math.sin(a) * d - 10).toFixed(0) + "px");
+        s.style.animationDelay = (Math.random() * .08).toFixed(2) + "s"; sp.append(s);
+      }
+      document.body.append(sp); setTimeout(() => sp.remove(), 1100);
     }, 80)));
 
     document.addEventListener("pointerdown", e => {
@@ -3290,12 +3814,13 @@
     const cv = document.querySelector(".hero-net"), hero = document.querySelector("#home");
     if (cv && hero) {
       const ctx = cv.getContext("2d");
-      let W = 0, H = 0, dpr = 1, nodes = [], packets = [], vis = true, raf = 0, last = 0, spawn = 0;
+      let W = 0, H = 0, dpr = 1, nodes = [], packets = [], vis = true, raf = 0, last = 0, spawn = 0, meteors = [], nextMeteor = 2.5;
       const pt = { x: -1e4, y: -1e4 };
       const LINK = 170;
       function size() {
         const r = cv.getBoundingClientRect();
-        dpr = Math.min(devicePixelRatio || 1, 1.5); W = r.width; H = r.height;
+        W = r.width; H = r.height;
+        dpr = Math.max(1, Math.min(devicePixelRatio || 1, 2, Math.sqrt(3.6e6 / Math.max(1, W * H))));   // sharp on laptops, bounded on very large windows
         cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
         const n = Math.round(Math.min(46, Math.max(16, W * H / 32000)));
         nodes = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * 12, vy: (Math.random() - .5) * 12, r: 1 + Math.random() * 1.6 }));
@@ -3331,13 +3856,29 @@
           for (let j = 0; j < nodes.length; j++) { const b = nodes[j]; if (b === a) continue; const d = Math.hypot(a.x - b.x, a.y - b.y); if (d < bd && Math.random() < .6) { bd = d; best = b; } }
           if (best) packets.push({ a, b: best, t: 0, sp: 90 / Math.max(40, bd) });
         }
-        ctx.fillStyle = "#E3C88E"; ctx.shadowColor = "rgba(227,200,142,.9)"; ctx.shadowBlur = 8;
         for (let i = packets.length - 1; i >= 0; i--) {
           const k = packets[i]; k.t += k.sp * dt;
           if (k.t >= 1) { packets.splice(i, 1); continue; }
-          ctx.beginPath(); ctx.arc(k.a.x + (k.b.x - k.a.x) * k.t, k.a.y + (k.b.y - k.a.y) * k.t, 1.8, 0, 6.2832); ctx.fill();
+          const x = k.a.x + (k.b.x - k.a.x) * k.t, y = k.a.y + (k.b.y - k.a.y) * k.t;
+          ctx.fillStyle = "rgba(227,200,142,.22)"; ctx.beginPath(); ctx.arc(x, y, 5.5, 0, 6.2832); ctx.fill();   // glow, drawn rather than blurred
+          ctx.fillStyle = "#E3C88E"; ctx.beginPath(); ctx.arc(x, y, 1.8, 0, 6.2832); ctx.fill();
         }
-        ctx.shadowBlur = 0;
+        // shooting stars: a short streak across the upper sky every few seconds
+        nextMeteor -= dt;
+        if (nextMeteor <= 0) {
+          nextMeteor = 3.5 + Math.random() * 5;
+          const a = .3 + Math.random() * .4, v = 650 + Math.random() * 500;
+          meteors.push({ x: Math.random() * W * .8, y: Math.random() * H * .35, ux: Math.cos(a), uy: Math.sin(a), v, t: 0, life: .7 + Math.random() * .5 });
+        }
+        ctx.lineWidth = 1.6; ctx.lineCap = "round";
+        for (let i = meteors.length - 1; i >= 0; i--) {
+          const m = meteors[i]; m.t += dt;
+          if (m.t > m.life) { meteors.splice(i, 1); continue; }
+          m.x += m.ux * m.v * dt; m.y += m.uy * m.v * dt;
+          const k = Math.sin(Math.PI * m.t / m.life), tx = m.x - m.ux * 150, ty = m.y - m.uy * 150, g = ctx.createLinearGradient(m.x, m.y, tx, ty);
+          g.addColorStop(0, `rgba(255,246,223,${(.9 * k).toFixed(3)})`); g.addColorStop(1, "rgba(255,246,223,0)");
+          ctx.strokeStyle = g; ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(tx, ty); ctx.stroke();
+        }
         if (vis && !document.hidden) raf = requestAnimationFrame(frame);
       }
       const go = () => { if (!raf && vis && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); } };
@@ -3347,6 +3888,15 @@
       if (fine) {
         hero.addEventListener("pointermove", e => { const r = cv.getBoundingClientRect(); pt.x = e.clientX - r.left; pt.y = e.clientY - r.top; }, { passive: true });
         hero.addEventListener("pointerleave", () => { pt.x = pt.y = -1e4; });
+        // the hero card catches a soft light from the pointer
+        if (fr) {
+          let fx = 0, fy = 0, fq = false;
+          hero.addEventListener("pointermove", e => {
+            fx = e.clientX; fy = e.clientY; if (fq) return; fq = true;
+            requestAnimationFrame(() => { fq = false; const b = fr.getBoundingClientRect(); fr.style.setProperty("--fx", (fx - b.left).toFixed(0) + "px"); fr.style.setProperty("--fy", (fy - b.top).toFixed(0) + "px"); fr.classList.add("lit"); });
+          }, { passive: true });
+          hero.addEventListener("pointerleave", () => fr.classList.remove("lit"));
+        }
       }
     }
 
